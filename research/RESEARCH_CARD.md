@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 1
+revision: 2
 phase: PLANNING
 main_writer: Martensite-stainless-steel-CAE Main
 model:
@@ -9,14 +9,16 @@ model:
   version: M0-DRAFT
   qualification: UNVERIFIED
 references:
+  - path: AGENTS.md
+    sha256: 'e556d855fd5893735b0b59bf7315939c7cf931e55e5005bafdcd0c1978662626'
   - path: README.md
-    sha256: 'ed10c6f77829cf8748a0407d164546aec71e0710a7359e59166c6e1408eb253a'
+    sha256: '331da4c662c97ae2e16932658c7d64430f90316e16c7d0ba2fefa20483077b9a'
   - path: research/RESEARCH_CONTRACT.md
     sha256: '90353d66fac23d23ab908034d7f47035f48e792de4e4c1b146995ba508769810'
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: '23b800b30d3b6859d79b61a8c75133c4f9318fba9de819a4321ef0d429c0bec0'
+    sha256: '8b041fd5976aae303f07697eb681c06795faa188947e9515dbc860d4522af80b'
   - path: research/TASK_CARDS.md
     sha256: '75464b48abfe2e57f265931da67548321195bcce1b08f4ca695ea1d00202d018'
   - path: models/SANITY_MODEL_SPEC.md
@@ -32,7 +34,7 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Draft 01 · Planning
+**Martensite-stainless-steel-CAE** · Draft 02 · Planning
 
 ### ❶ Research Contract
 

@@ -1,3 +1,13 @@
+# Abaqus text output stays local except for reviewed files directly in this directory.
+*.[sS][tT][aA]
+*.[mM][sS][gG]
+*.[dD][aA][tT]
+*.[lL][oO][gG]
+!/verification/abaqus-evidence/*.[sS][tT][aA]
+!/verification/abaqus-evidence/*.[mM][sS][gG]
+!/verification/abaqus-evidence/*.[dD][aA][tT]
+!/verification/abaqus-evidence/*.[lL][oO][gG]
+
 # Experiment plans and authored source may be tracked; measurements stay local.
 /experiments/**
 !/experiments/**/
@@ -53,13 +63,11 @@
 *.abq
 *.cid
 *.com
-*.dat
 *.fil
 *.ipm
 *.jnl
 *.lck
 *.mdl
-*.msg
 *.pac
 *.par
 *.pes
@@ -69,10 +77,8 @@
 *.rpy*
 *.sel
 *.simlog
-*.sta
 *.stt
 *.exception
-*.log
 *.0[0-9][0-9]
 *.obj
 *.o
