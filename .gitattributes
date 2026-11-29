@@ -1,0 +1,11 @@
+# VeriCAE hashes file bytes. Check out text with LF on all platforms.
+* text=auto eol=lf
+*.md text
+*.json text
+*.csv text
+*.svg text
+*.[iI][nN][pP] text
+*.[fF][oO][rR] text
+*.[fF] text
+*.[fF]90 text
+*.[pP][yY] text
