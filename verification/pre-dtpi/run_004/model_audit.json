@@ -1,0 +1,488 @@
+{
+  "coordinate_tolerance_mm": 3e-06,
+  "database_filename": "WAAM_2D_PRE_DTPI_V4.cae",
+  "database_sha256": "4194f4cb6b514ff5f8660478595e16e72128fb3fadbb772e0653b0c10b2e16b2",
+  "database_version": 2405,
+  "jobs": [],
+  "models": {
+    "WAAM_2D_HEAT_PRE_DTPI": {
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "boundary_conditions": {},
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "element_types": [
+        "DC2D4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82
+      ],
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "layers": 20,
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "part_sets": 1675,
+      "perimeter_mm": 616.0,
+      "scalar_displacement_constraints": 0,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "surfaces": {
+        "S_BASE_BOTTOM": 86,
+        "S_BASE_LEFT": 4,
+        "S_BASE_RIGHT": 4,
+        "S_BASE_TOP_LEFT": 2,
+        "S_BASE_TOP_RIGHT": 2,
+        "S_INTERFACE_BASE": 82,
+        "S_INTERFACE_WALL": 82,
+        "S_LAYER_01_TOP": 82,
+        "S_LAYER_02_TOP": 82,
+        "S_LAYER_03_TOP": 82,
+        "S_LAYER_04_TOP": 82,
+        "S_LAYER_05_TOP": 82,
+        "S_LAYER_06_TOP": 82,
+        "S_LAYER_07_TOP": 82,
+        "S_LAYER_08_TOP": 82,
+        "S_LAYER_09_TOP": 82,
+        "S_LAYER_10_TOP": 82,
+        "S_LAYER_11_TOP": 82,
+        "S_LAYER_12_TOP": 82,
+        "S_LAYER_13_TOP": 82,
+        "S_LAYER_14_TOP": 82,
+        "S_LAYER_15_TOP": 82,
+        "S_LAYER_16_TOP": 82,
+        "S_LAYER_17_TOP": 82,
+        "S_LAYER_18_TOP": 82,
+        "S_LAYER_19_TOP": 82,
+        "S_LAYER_20_TOP": 82,
+        "S_WALL_LEFT": 20,
+        "S_WALL_RIGHT": 20,
+        "S_WALL_TOP": 82
+      },
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    },
+    "WAAM_2D_MECH_BC01_PRE_DTPI": {
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "boundary_conditions": {
+        "Left_pin": {
+          "directions": [
+            "u1",
+            "u2"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_roller": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            3
+          ],
+          "region": "N_RIGHT_BOTTOM",
+          "xy_mm": [
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82
+      ],
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "layers": 20,
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "part_sets": 1675,
+      "perimeter_mm": 616.0,
+      "scalar_displacement_constraints": 3,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "surfaces": {
+        "S_BASE_BOTTOM": 86,
+        "S_BASE_LEFT": 4,
+        "S_BASE_RIGHT": 4,
+        "S_BASE_TOP_LEFT": 2,
+        "S_BASE_TOP_RIGHT": 2,
+        "S_INTERFACE_BASE": 82,
+        "S_INTERFACE_WALL": 82,
+        "S_LAYER_01_TOP": 82,
+        "S_LAYER_02_TOP": 82,
+        "S_LAYER_03_TOP": 82,
+        "S_LAYER_04_TOP": 82,
+        "S_LAYER_05_TOP": 82,
+        "S_LAYER_06_TOP": 82,
+        "S_LAYER_07_TOP": 82,
+        "S_LAYER_08_TOP": 82,
+        "S_LAYER_09_TOP": 82,
+        "S_LAYER_10_TOP": 82,
+        "S_LAYER_11_TOP": 82,
+        "S_LAYER_12_TOP": 82,
+        "S_LAYER_13_TOP": 82,
+        "S_LAYER_14_TOP": 82,
+        "S_LAYER_15_TOP": 82,
+        "S_LAYER_16_TOP": 82,
+        "S_LAYER_17_TOP": 82,
+        "S_LAYER_18_TOP": 82,
+        "S_LAYER_19_TOP": 82,
+        "S_LAYER_20_TOP": 82,
+        "S_WALL_LEFT": 20,
+        "S_WALL_RIGHT": 20,
+        "S_WALL_TOP": 82
+      },
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    },
+    "WAAM_2D_MECH_BC02_PRE_DTPI": {
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "boundary_conditions": {
+        "Left_horizontal_datum": {
+          "directions": [
+            "u1"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Left_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            1536,
+            1539
+          ],
+          "region": "N_SUPPORT_LEFT",
+          "xy_mm": [
+            [
+              10.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            2,
+            3
+          ],
+          "region": "N_SUPPORT_RIGHT",
+          "xy_mm": [
+            [
+              242.0,
+              0.0
+            ],
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82
+      ],
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "layers": 20,
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "part_sets": 1675,
+      "perimeter_mm": 616.0,
+      "scalar_displacement_constraints": 5,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "surfaces": {
+        "S_BASE_BOTTOM": 86,
+        "S_BASE_LEFT": 4,
+        "S_BASE_RIGHT": 4,
+        "S_BASE_TOP_LEFT": 2,
+        "S_BASE_TOP_RIGHT": 2,
+        "S_INTERFACE_BASE": 82,
+        "S_INTERFACE_WALL": 82,
+        "S_LAYER_01_TOP": 82,
+        "S_LAYER_02_TOP": 82,
+        "S_LAYER_03_TOP": 82,
+        "S_LAYER_04_TOP": 82,
+        "S_LAYER_05_TOP": 82,
+        "S_LAYER_06_TOP": 82,
+        "S_LAYER_07_TOP": 82,
+        "S_LAYER_08_TOP": 82,
+        "S_LAYER_09_TOP": 82,
+        "S_LAYER_10_TOP": 82,
+        "S_LAYER_11_TOP": 82,
+        "S_LAYER_12_TOP": 82,
+        "S_LAYER_13_TOP": 82,
+        "S_LAYER_14_TOP": 82,
+        "S_LAYER_15_TOP": 82,
+        "S_LAYER_16_TOP": 82,
+        "S_LAYER_17_TOP": 82,
+        "S_LAYER_18_TOP": 82,
+        "S_LAYER_19_TOP": 82,
+        "S_LAYER_20_TOP": 82,
+        "S_WALL_LEFT": 20,
+        "S_WALL_RIGHT": 20,
+        "S_WALL_TOP": 82
+      },
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    }
+  },
+  "readback": "Reopened the saved CAE in a separate kernel; hash taken after closing."
+}

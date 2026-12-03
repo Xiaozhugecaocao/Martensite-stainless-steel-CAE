@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 4
+revision: 5
 phase: REVIEW
 main_writer: Martensite-stainless-steel-CAE Main
 model:
@@ -18,13 +18,13 @@ references:
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: '6beed807e302d97c2582a19bc082eef8df9289e2fc3bee74e15d4d115c905fe9'
+    sha256: 'c648a148d1cf0695a12e47c86e0432b0857e11ba2adb36f1178d569e15505f82'
   - path: research/TASK_CARDS.md
-    sha256: '37399eece022e03aa38db22c5869220a6eacffb2e0151b50e2f498172f169ee3'
+    sha256: 'c2301a64c4629c4a2fa1f92f3533876701aaeaeba8e5e40c8842e008bbb3218b'
   - path: docs/research-runs/RUN-002.md
     sha256: '4bde9bfac051737bb86ef8f8b12d86cc4889b9ffdbdc4786698f418f06475419'
   - path: models/SANITY_MODEL_SPEC.md
-    sha256: 'c38ef53ac8a0e190ec92e9c8caffda6b67b6f7e8aaa948abae823aaa6e4bb353'
+    sha256: '57f894b39155e1e21be5e8a873c5d6d11b1bb8c3781513763b682bc7cd616cc2'
   - path: docs/initiation/HANDOFF.md
     sha256: '0f5db10c2515950f7553d52c4f1486ed203546e10e26bcae7c05bf836628ebe3'
   - path: .abqjobpilot/link.json
@@ -39,6 +39,12 @@ references:
     sha256: '838a34bcae3e9f39bcd8f128f558a85235b4b1b20309b798a96af3108cf7fd88'
   - path: verification/pre-dtpi/v4/layout.svg
     sha256: '7e4877bea2c3f33a5c5e7293a234ae1471baffef52de71a1a77806849b93a029'
+  - path: docs/research-runs/RUN-004.md
+    sha256: 'affa0ea8f5f0475989361426440bcc18c21b55ff0ead1ef373adc4663101f89b'
+  - path: verification/pre-dtpi/run_004/model_audit.json
+    sha256: '7b2e8962242f4eedbacb02e917f88012b16d2bebe5e67a92fb98a8efb0d111e4'
+  - path: verification/pre-dtpi/run_004/SHA256SUMS.txt
+    sha256: 'a9e69b31bc8451a111a8cab6cb7728491fa9dd90346488cc4ceb911c4c409a92'
 receipts: []
 ---
 
@@ -46,13 +52,13 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Revision 04 · Model handoff prepared
+**Martensite-stainless-steel-CAE** · Revision 05 · Native CAE ready for inspection
 
 ### ❶ Research Contract
 
 > Which deposition, thermal and restraint effects must a simplified macroscopic WAAM model reproduce before it can support a study of martensitic transformation?
 
-The [contract](RESEARCH_CONTRACT.md) retains open physical acceptance criteria and records the authorised pre-DTPI build scope. After the source review and instruction to proceed, Main selected a 2.5 mm activation grid for local reconstruction. **Preparation state:** HANDOFF_READY. **Local v4 CAE state:** NOT_BUILT_HERE. No solver execution is authorised by this handoff.
+The [contract](RESEARCH_CONTRACT.md) records the authorised pre-DTPI scope. Following the maintainer's confirmation of the 2.5 mm activation grid, Main built the editable CAE, reopened it and verified the three models in [run_004](../docs/research-runs/RUN-004.md). Physical acceptance criteria remain open.
 
 ### ❷ Research Assumptions
 
@@ -66,7 +72,7 @@ The [contract](RESEARCH_CONTRACT.md) retains open physical acceptance criteria a
 | --- | --- | --- |
 | M0-DRAFT | Initial planning definition, retained in repository history. | UNVERIFIED |
 | Local v3 | Paused 10.25 mm model retained locally after the maintainer rejected its activation length. | UNVERIFIED |
-| M1-PRE-DTPI-V4 | [Current specification](../models/SANITY_MODEL_SPEC.md): 1,640 activation blocks, 1,984 total elements, 2,095 nodes. Design checks passed; actual CAE rebuild pending. | UNVERIFIED |
+| M1-PRE-DTPI-V4 | The [reopened CAE](../verification/pre-dtpi/run_004/model_audit.json) contains 1,640 one-element activation sets, 1,984 total elements and 2,095 nodes per model. | UNVERIFIED |
 
 The Phase 01A model from run_001 is preserved locally. The [run_002 audit](../docs/research-runs/RUN-002.md) succeeded in tracing the longitudinal scales, direction reversal and offset of the branch switch. It produced no model revision.
 
@@ -93,7 +99,7 @@ The [roadmap](RESEARCH_ROADMAP.md) lists the evidence needed at each decision.
 
 ### ❻ Next Action
 
-> Local Codex should execute [Handoff v4](../models/sanity/pre_dtpi/HANDOFF_V4.md), preserve its existing work, rebuild and reopen the actual CAE, and provide real screenshots and readback checks. Keep Initial only. The [run_003 record](../docs/research-runs/RUN-003.md) covers preparation; it is not evidence of local CAE execution.
+> The maintainer will inspect the [v4 mesh and supports](../docs/research-runs/RUN-004.md) and decide the thermal boundary conditions. All three models remain at Initial.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

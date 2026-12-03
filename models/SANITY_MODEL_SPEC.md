@@ -1,6 +1,6 @@
 # Sanity Model Specification
 
-**M1-PRE-DTPI-V4 · UNVERIFIED · Design prepared; local CAE build pending**
+**M1-PRE-DTPI-V4 · UNVERIFIED · Editable CAE built and reopened for review**
 
 The purpose of this stage is to inspect a two-dimensional, spatially local deposition grid and two simplified restraint arrangements before defining thermal preprocessing. It does not establish the accuracy of temperature, stress, transformation or distortion predictions. The complete local build instructions are in [Handoff v4](sanity/pre_dtpi/HANDOFF_V4.md).
 
@@ -11,7 +11,7 @@ The purpose of this stage is to inspect a two-dimensional, spatially local depos
 | Wall | x=23.5 to 228.5 mm, y=8 to 56 mm; 20 layers, each 2.4 mm high; candidate section thickness 7 mm. |
 | Activation block | 2.5 by 2.4 mm, exactly one four-node quadrilateral per block. 82 blocks per layer, 1,640 total. |
 | Base mesh | 86 columns by 4 rows, 344 always-present elements. |
-| Complete model | 1,984 elements, 2,095 unique nodes, 83 shared base/wall nodes. These are design expectations, not CAE readback. |
+| Complete model | The reopened CAE contains 1,984 elements, 2,095 unique nodes and 83 shared base/wall nodes in each of its three models. |
 | Connectivity | One continuous native planar part. Shared nodes at all adjoining blocks and the base/wall interface. |
 | Thermal model | DC2D4; no temperatures, heat flux, convection or radiation assigned at this stage. |
 | Mechanical models | CPS4. BC-01: left lower corner U1/U2, right lower corner U2. BC-02: U2 on both 10 mm bottom end strips, plus U1 at the left lower corner. Middle bottom remains free. |
@@ -23,6 +23,6 @@ The earlier 10.25 mm grid remains a paused historical local model. The old 400-b
 
 ## Evidence and pending decisions
 
-The [independent design check](../verification/pre-dtpi/v4/design-check.json) and [preview](../verification/pre-dtpi/v4/layout.svg) describe a constructed grid only. They do not prove that local Abaqus has created this mesh. The actual v4 CAE, its reopened readback and real screenshots remain pending.
+The [independent design check](../verification/pre-dtpi/v4/design-check.json) was used as the analytical reference. In [run_004](../docs/research-runs/RUN-004.md), Abaqus/CAE 2024 rebuilt the three models. The [database audit](../verification/pre-dtpi/run_004/model_audit.json) records the mesh, interface, sections, material table counts, Initial steps and restraints. The run log links the actual GUI views and the spatial activation manifest.
 
 Deposition temperature, stress-free reference state, heat-source implementation, activation timing, convection/radiation, thermal equivalence, convergence and physical acceptance criteria remain open. Historical source parameters and excerpts remain restricted local evidence; the original DFLUX is not imported into this model. See [run_003](../docs/research-runs/RUN-003.md) for the preparation record and [Research Card](../research/RESEARCH_CARD.md) for the current state.
