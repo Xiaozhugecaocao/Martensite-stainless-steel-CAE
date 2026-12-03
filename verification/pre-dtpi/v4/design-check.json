@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "model_revision": "PRE-DTPI-V4-DESIGN",
+  "evidence_type": "independent_design_topology_calculation",
+  "qualification": "UNVERIFIED",
+  "status": "DESIGN_CHECKS_PASSED",
+  "actual_cae_readback": false,
+  "abaqus_invoked": false,
+  "solver_invoked": false,
+  "calculation_method": "Exact rational coordinate merging, undirected edge incidence, shoelace areas and graph traversal. No CAE or finite element solution is generated.",
+  "comparison": {
+    "integer_and_rational_tolerance": 0,
+    "method": "Exact equality; decimal display values are converted only after exact calculations."
+  },
+  "design": {
+    "activation_length_mm": 2.5,
+    "layer_height_mm": 2.4,
+    "blocks_per_layer": 82,
+    "layers": 20,
+    "elements_per_activation_block": 1,
+    "base_rows": 4,
+    "base_columns": 86,
+    "native_geometry_faces_if_base_only_vertically_partitioned": 1726
+  },
+  "expected": {
+    "wall_elements": 1640,
+    "base_elements": 344,
+    "total_elements": 1984,
+    "wall_nodes_including_interface": 1743,
+    "base_nodes": 435,
+    "shared_interface_nodes": 83,
+    "unique_nodes": 2095,
+    "interface_element_edges": 82,
+    "exterior_element_edges": 220,
+    "interior_element_edges": 3858,
+    "exterior_unique_nodes": 220,
+    "perimeter_mm": 616.0,
+    "wall_area_mm2": 9840.0,
+    "base_area_mm2": 2016.0,
+    "total_area_mm2": 11856.0,
+    "bc01_scalar_constraints": 3,
+    "bc02_scalar_constraints": 5,
+    "bc02_left_strip_nodes": 2,
+    "bc02_right_strip_nodes": 2,
+    "euler_v_minus_e_plus_f": 1
+  },
+  "calculated": {
+    "wall_elements": 1640,
+    "base_elements": 344,
+    "total_elements": 1984,
+    "wall_nodes_including_interface": 1743,
+    "base_nodes": 435,
+    "shared_interface_nodes": 83,
+    "unique_nodes": 2095,
+    "interface_element_edges": 82,
+    "exterior_element_edges": 220,
+    "interior_element_edges": 3858,
+    "exterior_unique_nodes": 220,
+    "perimeter_mm": 616.0,
+    "wall_area_mm2": 9840.0,
+    "base_area_mm2": 2016.0,
+    "total_area_mm2": 11856.0,
+    "bc01_scalar_constraints": 3,
+    "bc02_scalar_constraints": 5,
+    "bc02_left_strip_nodes": 2,
+    "bc02_right_strip_nodes": 2,
+    "euler_v_minus_e_plus_f": 1
+  },
+  "checks": {
+    "wall_elements": true,
+    "base_elements": true,
+    "total_elements": true,
+    "wall_nodes_including_interface": true,
+    "base_nodes": true,
+    "shared_interface_nodes": true,
+    "unique_nodes": true,
+    "interface_element_edges": true,
+    "exterior_element_edges": true,
+    "interior_element_edges": true,
+    "exterior_unique_nodes": true,
+    "perimeter_mm": true,
+    "wall_area_mm2": true,
+    "base_area_mm2": true,
+    "total_area_mm2": true,
+    "bc01_scalar_constraints": true,
+    "bc02_scalar_constraints": true,
+    "bc02_left_strip_nodes": true,
+    "bc02_right_strip_nodes": true,
+    "euler_v_minus_e_plus_f": true,
+    "all_cells_positive_area": true,
+    "one_connected_component": true,
+    "no_edge_shared_by_more_than_two_cells": true,
+    "exterior_regions_partition_boundary": true,
+    "wall_each_layer_has_82_cells": true,
+    "every_wall_cell_is_2_5_by_2_4_mm": true
+  },
+  "exterior_regions": {
+    "base_bottom": {
+      "element_edges": 86,
+      "unique_nodes": 87,
+      "length_mm": 252.0
+    },
+    "base_left": {
+      "element_edges": 4,
+      "unique_nodes": 5,
+      "length_mm": 8.0
+    },
+    "base_right": {
+      "element_edges": 4,
+      "unique_nodes": 5,
+      "length_mm": 8.0
+    },
+    "base_top_left_exposed": {
+      "element_edges": 2,
+      "unique_nodes": 3,
+      "length_mm": 23.5
+    },
+    "base_top_right_exposed": {
+      "element_edges": 2,
+      "unique_nodes": 3,
+      "length_mm": 23.5
+    },
+    "wall_left": {
+      "element_edges": 20,
+      "unique_nodes": 21,
+      "length_mm": 48.0
+    },
+    "wall_right": {
+      "element_edges": 20,
+      "unique_nodes": 21,
+      "length_mm": 48.0
+    },
+    "wall_top": {
+      "element_edges": 82,
+      "unique_nodes": 83,
+      "length_mm": 205.0
+    }
+  },
+  "limitations": [
+    "The mesh, sets, materials, element types and constraints of an actual Abaqus database remain to be built and read back locally.",
+    "Nominal native face count is a partitioning specification, not an observed CAE count.",
+    "No activation timing, heat input, heat loss, DTPI, restart or mechanical solution is implemented.",
+    "Thermal, melt-pool, stress and displacement accuracy are not established by these checks."
+  ],
+  "generator": {
+    "path": "scripts/check_pre_dtpi_v4_design.py",
+    "sha256": "388c916fac486ce3d71b79f0f7084e553ea1b847f88279f439a60646039687d2"
+  },
+  "preview": {
+    "path": "verification/pre-dtpi/v4/layout.svg",
+    "sha256": "7e4877bea2c3f33a5c5e7293a234ae1471baffef52de71a1a77806849b93a029"
+  }
+}

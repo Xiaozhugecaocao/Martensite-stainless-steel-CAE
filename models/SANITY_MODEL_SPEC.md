@@ -1,16 +1,28 @@
 # Sanity Model Specification
 
-**M0-DRAFT · UNVERIFIED**
+**M1-PRE-DTPI-V4 · UNVERIFIED · Design prepared; local CAE build pending**
 
-This identifier belongs to the definition record. No finite element model, executable input or material subroutine has been created for it. The user will decide whether the proposed minimal case is suitable before development begins.
+The purpose of this stage is to inspect a two-dimensional, spatially local deposition grid and two simplified restraint arrangements before defining thermal preprocessing. It does not establish the accuracy of temperature, stress, transformation or distortion predictions. The complete local build instructions are in [Handoff v4](sanity/pre_dtpi/HANDOFF_V4.md).
 
-| Definition item | Open question |
+| Definition item | Current design |
 | --- | --- |
-| Purpose and units | Which quantities, units, sampling locations and time origin will define a useful macroscopic check? |
-| Geometry, deposition and mesh | What is the smallest build and deposition sequence that can distinguish inactive from newly added material? Geometry, discretisation and activation method are open. |
-| Thermal history | Which heat inputs, losses, initial temperatures and observations are necessary to compare heating and cooling? |
-| Mechanical reference state | When is each deposit stress free, and what evidence would distinguish a reference-state error from a physical reaction to cooling under restraint? |
-| Fixture and interfaces | Which restraints, heat paths and changes at release must an equivalent fixture preserve? |
-| Materials and evidence | Which approved data sources, independent comparisons and acceptance criteria can support the intended use? |
+| Units and coordinates | mm, N, s, tonne, degrees Celsius. Global X is travel; Y is height. |
+| Substrate | 252 by 8 mm in-plane, with a candidate 76 mm out-of-plane section thickness. |
+| Wall | x=23.5 to 228.5 mm, y=8 to 56 mm; 20 layers, each 2.4 mm high; candidate section thickness 7 mm. |
+| Activation block | 2.5 by 2.4 mm, exactly one four-node quadrilateral per block. 82 blocks per layer, 1,640 total. |
+| Base mesh | 86 columns by 4 rows, 344 always-present elements. |
+| Complete model | 1,984 elements, 2,095 unique nodes, 83 shared base/wall nodes. These are design expectations, not CAE readback. |
+| Connectivity | One continuous native planar part. Shared nodes at all adjoining blocks and the base/wall interface. |
+| Thermal model | DC2D4; no temperatures, heat flux, convection or radiation assigned at this stage. |
+| Mechanical models | CPS4. BC-01: left lower corner U1/U2, right lower corner U2. BC-02: U2 on both 10 mm bottom end strips, plus U1 at the left lower corner. Middle bottom remains free. |
+| Steps and execution | Initial only. No removal, reactivation, DTPI, analysis steps, jobs, datacheck or solver. |
+| Materials | Reuse reviewed local data and record gaps; no new constitutive implementation. Candidate width equivalence remains unverified. |
+| Build acceptance | Reopen the actual CAE; read back counts, connectivity, sets, sections, element types, BCs and scope limits; deliver real Abaqus screenshots. |
 
-The historical 3D model is a local reference. The proposed baseline starts with physical assumptions. See the [draft contract](../research/RESEARCH_CONTRACT.md) for scope and the [Research Card](../research/RESEARCH_CARD.md) for qualification status.
+The earlier 10.25 mm grid remains a paused historical local model. The old 400-block/500-element cap does not apply to this revision: locality requires more blocks. The implementation ceiling is 2,000 elements per model, with no silent refinement. The 5 mm alternative is not selected for this build. Main chose 2.5 mm after the maintainer's instruction to proceed following [run_002](../docs/research-runs/RUN-002.md); this is not a claim that the maintainer explicitly prescribed that number.
+
+## Evidence and pending decisions
+
+The [independent design check](../verification/pre-dtpi/v4/design-check.json) and [preview](../verification/pre-dtpi/v4/layout.svg) describe a constructed grid only. They do not prove that local Abaqus has created this mesh. The actual v4 CAE, its reopened readback and real screenshots remain pending.
+
+Deposition temperature, stress-free reference state, heat-source implementation, activation timing, convection/radiation, thermal equivalence, convergence and physical acceptance criteria remain open. Historical source parameters and excerpts remain restricted local evidence; the original DFLUX is not imported into this model. See [run_003](../docs/research-runs/RUN-003.md) for the preparation record and [Research Card](../research/RESEARCH_CARD.md) for the current state.
