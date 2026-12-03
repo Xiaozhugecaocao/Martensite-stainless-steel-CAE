@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 2
-phase: PLANNING
+revision: 3
+phase: REVIEW
 main_writer: Martensite-stainless-steel-CAE Main
 model:
   path: models/SANITY_MODEL_SPEC.md
@@ -18,9 +18,11 @@ references:
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: '8b041fd5976aae303f07697eb681c06795faa188947e9515dbc860d4522af80b'
+    sha256: '2eb9f31b5b1ce0c957597a10e68fc910a5e3d895d66dc01369e183a4461487e7'
   - path: research/TASK_CARDS.md
-    sha256: '75464b48abfe2e57f265931da67548321195bcce1b08f4ca695ea1d00202d018'
+    sha256: 'dc7b4cd0da888a5f2034751ef9e2d1d5e3c0ca98f7714f931348258f93697b52'
+  - path: docs/research-runs/RUN-002.md
+    sha256: '4bde9bfac051737bb86ef8f8b12d86cc4889b9ffdbdc4786698f418f06475419'
   - path: models/SANITY_MODEL_SPEC.md
     sha256: 'e3c80afccb6af05c87c2ce54ba36d2ceaad096c21d9b9db1d1759dcd47633ab8'
   - path: docs/initiation/HANDOFF.md
@@ -34,13 +36,13 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Draft 02 · Planning
+**Martensite-stainless-steel-CAE** · Revision 03 · Source review
 
 ### ❶ Research Contract
 
 > Which deposition, thermal and restraint effects must a simplified macroscopic WAAM model reproduce before it can support a study of martensitic transformation?
 
-The [draft contract](RESEARCH_CONTRACT.md) identifies the decisions required to select a baseline and assess its intended use. The user has yet to confirm any specific model or scientific acceptance criterion.
+The [draft contract](RESEARCH_CONTRACT.md) lists the decisions for physical qualification. The maintainer paused the 10.25 mm activation grid and requested a static review of the historical moving heat source before considering alternative lengths.
 
 ### ❷ Research Assumptions
 
@@ -53,6 +55,8 @@ The [draft contract](RESEARCH_CONTRACT.md) identifies the decisions required to 
 | Version | Definition | Qualification |
 | --- | --- | --- |
 | M0-DRAFT | [Specification record](../models/SANITY_MODEL_SPEC.md) listing open decisions for a minimal case. No analysis input exists for this record. | UNVERIFIED |
+
+The Phase 01A model from run_001 is preserved locally. The [run_002 audit](../docs/research-runs/RUN-002.md) succeeded in tracing the longitudinal scales, direction reversal and offset of the branch switch. It produced no model revision.
 
 ### ❹ Research Subagent
 
@@ -77,8 +81,8 @@ The [roadmap](RESEARCH_ROADMAP.md) lists the evidence needed at each decision.
 
 ### ❻ Next Action
 
-> Await the user's instruction to review the draft contract and select the first comparison case and observations.
+> Await the maintainer's review of the source scales and switching plane before discussing the 5 mm and 2.5 mm activation candidates.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-The [Phase 00 handoff](../docs/initiation/HANDOFF.md) records the Git and research status. The [Task Cards](TASK_CARDS.md) contain one proposal for review.
+The [Phase 00 handoff](../docs/initiation/HANDOFF.md) records the initial workspace. The [Task Cards](TASK_CARDS.md) and [Decision Log](DECISION_LOG.md) record the audit scope and pause.
