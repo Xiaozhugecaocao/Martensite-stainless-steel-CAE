@@ -10,6 +10,7 @@ The purpose of this stage is to inspect a two-dimensional, spatially local depos
 | Substrate | 252 by 8 mm in-plane, with a candidate 76 mm out-of-plane section thickness. |
 | Wall | x=23.5 to 228.5 mm, y=8 to 56 mm; 20 layers, each 2.4 mm high; candidate section thickness 7 mm. |
 | Activation block | 2.5 by 2.4 mm, exactly one four-node quadrilateral per block. 82 blocks per layer, 1,640 total. |
+| Activation element sets | Each model's Part has `Set-drop-LL-BB` and a legacy name for each wall cell (for example, `Set-drop-02-01` and `ACT_L02_B01`). Layers ascend from the substrate. In every layer the spatial index increases from left to right. The [run_005 mapping](../verification/pre-dtpi/run_005/set_mapping.csv) gives actual labels and centres. |
 | Base mesh | 86 columns by 4 rows, 344 always-present elements. |
 | Complete model | The reopened CAE contains 1,984 elements, 2,095 unique nodes and 83 shared base/wall nodes in each of its three models. |
 | Connectivity | One continuous native planar part. Shared nodes at all adjoining blocks and the base/wall interface. |

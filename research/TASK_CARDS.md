@@ -25,3 +25,9 @@ Main selected 2.5 by 2.4 mm activation blocks after the maintainer's instruction
 ## T004 · Rebuild and inspect the actual local v4 CAE
 
 **Completed by Main in [run_004](../docs/research-runs/RUN-004.md).** Main used the local v3 source after a verified backup and fast-forward integration of the v4 handoff. A separate CAE kernel reopened the v4 database, inspected all three models and expanded both mechanical BCs to individual nodal degrees of freedom. Abaqus/CAE GUI supplied the review images. Only Initial exists. The open T001 entry above is preserved as historical text. Work on v3 stopped at the maintainer's direction in run_002.
+
+## T005 · Name individual V4 wall elements
+
+Main will add coordinate-based Part element sets to a local copy of the verified run_004 database, preserve legacy names, and deliver a reopened audit, mapping and GUI selection evidence. Acceptance requires 1,640 singletons in each model, bijective wall coverage, no substrate members, identical left-to-right spatial indexing across all layers and models, and an idempotent second execution. Scope ends at Initial. [Run record](../docs/research-runs/RUN-005.md).
+
+Completed by Main. The reopened [set audit](../verification/pre-dtpi/run_005/set_audit.json) verified all 4,920 memberships, Part-to-instance inheritance and agreement with the original sets. Reapplying the builder created zero new sets in all three models. Three individual selections were demonstrated in the CAE model tree.

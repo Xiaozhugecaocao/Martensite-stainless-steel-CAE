@@ -15,7 +15,7 @@ from abaqus import openMdb
 import assembly, interaction, load, material, mesh, part, section, step
 from abaqusConstants import SET, UNSET, CREATED, FROM_SECTION, ON
 
-path = Path.cwd()/'WAAM_2D_PRE_DTPI_V4.cae'
+path = Path(os.environ.get('WAAM_DATABASE', 'WAAM_2D_PRE_DTPI_V4.cae')).resolve()
 out = Path(os.environ['WAAM_EVIDENCE'])
 out.mkdir(parents=True, exist_ok=True)
 ref = os.environ['WAAM_MATERIAL']

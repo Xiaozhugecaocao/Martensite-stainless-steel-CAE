@@ -1,0 +1,65 @@
+{
+  "coordinate_tolerance_mm": 3e-06,
+  "database": "WAAM_2D_PRE_DTPI_V4_SetDrop.cae",
+  "database_sha256": "b54e01aa093abd370b93783aba187d75571d42985baade91566bfec97c5a98a5",
+  "jobs": [],
+  "mapping_identical_across_models": true,
+  "mapping_rows": 1640,
+  "mapping_sha256": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d",
+  "models": {
+    "WAAM_2D_HEAT_PRE_DTPI": {
+      "all_part_sets": 3315,
+      "base_elements_in_sets": 0,
+      "duplicate_assignments": 0,
+      "elements_per_layer": 82,
+      "instance": "Workpiece",
+      "instance_singletons_checked": 1640,
+      "layers": 20,
+      "legacy_singletons_matched": 1640,
+      "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+      "named_part_element_sets": 1640,
+      "part": "Plate_and_wall",
+      "steps": [
+        "Initial"
+      ],
+      "uncovered_wall_elements": 0,
+      "unique_covered_wall_elements": 1640
+    },
+    "WAAM_2D_MECH_BC01_PRE_DTPI": {
+      "all_part_sets": 3315,
+      "base_elements_in_sets": 0,
+      "duplicate_assignments": 0,
+      "elements_per_layer": 82,
+      "instance": "Workpiece",
+      "instance_singletons_checked": 1640,
+      "layers": 20,
+      "legacy_singletons_matched": 1640,
+      "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+      "named_part_element_sets": 1640,
+      "part": "Plate_and_wall",
+      "steps": [
+        "Initial"
+      ],
+      "uncovered_wall_elements": 0,
+      "unique_covered_wall_elements": 1640
+    },
+    "WAAM_2D_MECH_BC02_PRE_DTPI": {
+      "all_part_sets": 3315,
+      "base_elements_in_sets": 0,
+      "duplicate_assignments": 0,
+      "elements_per_layer": 82,
+      "instance": "Workpiece",
+      "instance_singletons_checked": 1640,
+      "layers": 20,
+      "legacy_singletons_matched": 1640,
+      "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+      "named_part_element_sets": 1640,
+      "part": "Plate_and_wall",
+      "steps": [
+        "Initial"
+      ],
+      "uncovered_wall_elements": 0,
+      "unique_covered_wall_elements": 1640
+    }
+  }
+}

@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 5
+revision: 6
 phase: REVIEW
 main_writer: Martensite-stainless-steel-CAE Main
 model:
@@ -18,13 +18,13 @@ references:
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: 'c648a148d1cf0695a12e47c86e0432b0857e11ba2adb36f1178d569e15505f82'
+    sha256: 'fd728989f8df8cc7838b5039dc16f464bc1434b036a08aa9dda144f23bd856ea'
   - path: research/TASK_CARDS.md
-    sha256: 'c2301a64c4629c4a2fa1f92f3533876701aaeaeba8e5e40c8842e008bbb3218b'
+    sha256: '638f6c7983d83c8bd28e7d2086c4419f3d19c1cb256ba2e9f915eee243d5bf53'
   - path: docs/research-runs/RUN-002.md
     sha256: '4bde9bfac051737bb86ef8f8b12d86cc4889b9ffdbdc4786698f418f06475419'
   - path: models/SANITY_MODEL_SPEC.md
-    sha256: '57f894b39155e1e21be5e8a873c5d6d11b1bb8c3781513763b682bc7cd616cc2'
+    sha256: '69baa1a82c93bf18732a553233581cc1e2e5de0fe300e33264fdca80ed2d711f'
   - path: docs/initiation/HANDOFF.md
     sha256: '0f5db10c2515950f7553d52c4f1486ed203546e10e26bcae7c05bf836628ebe3'
   - path: .abqjobpilot/link.json
@@ -45,6 +45,12 @@ references:
     sha256: '7b2e8962242f4eedbacb02e917f88012b16d2bebe5e67a92fb98a8efb0d111e4'
   - path: verification/pre-dtpi/run_004/SHA256SUMS.txt
     sha256: 'a9e69b31bc8451a111a8cab6cb7728491fa9dd90346488cc4ceb911c4c409a92'
+  - path: docs/research-runs/RUN-005.md
+    sha256: '0e53866ef40c887ebe1b8e57cb338052c95a7a6e634651334d0f62fc135cad56'
+  - path: verification/pre-dtpi/run_005/set_audit.json
+    sha256: '7e0e741dfe90459bf28dece24a8993f9135a4e15220d30c1eca138efcbb4e938'
+  - path: verification/pre-dtpi/run_005/SHA256SUMS.txt
+    sha256: '09ae04e5adaacc84ae89f1d572448783292fcafd6ebc839bc08c1fd17b4409d1'
 receipts: []
 ---
 
@@ -52,7 +58,7 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Revision 05 · Native CAE ready for inspection
+**Martensite-stainless-steel-CAE** · Revision 06 · Spatial activation sets verified
 
 ### ❶ Research Contract
 
@@ -75,6 +81,8 @@ The [contract](RESEARCH_CONTRACT.md) records the authorised pre-DTPI scope. Foll
 | M1-PRE-DTPI-V4 | The [reopened CAE](../verification/pre-dtpi/run_004/model_audit.json) contains 1,640 one-element activation sets, 1,984 total elements and 2,095 nodes per model. | UNVERIFIED |
 
 The Phase 01A model from run_001 is preserved locally. The [run_002 audit](../docs/research-runs/RUN-002.md) succeeded in tracing the longitudinal scales, direction reversal and offset of the branch switch. It produced no model revision.
+
+In [run_005](../docs/research-runs/RUN-005.md), Main added and verified a second set name for each activation element at the Part level in all three models. The [1,640-row mapping](../verification/pre-dtpi/run_005/set_mapping.csv) gives the label and actual centre for every spatial position and applies to both pass directions.
 
 ### ❹ Research Subagent
 
@@ -99,7 +107,7 @@ The [roadmap](RESEARCH_ROADMAP.md) lists the evidence needed at each decision.
 
 ### ❻ Next Action
 
-> The maintainer will inspect the [v4 mesh and supports](../docs/research-runs/RUN-004.md) and decide the thermal boundary conditions. All three models remain at Initial.
+> The maintainer can inspect the [named activation sets](../docs/research-runs/RUN-005.md) and the [v4 mesh and supports](../docs/research-runs/RUN-004.md). The models remain at Initial pending a separate decision on activation and thermal conditions.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
