@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 7
+revision: 8
 phase: REVIEW
 main_writer: Martensite-stainless-steel-CAE Main
 model:
@@ -18,13 +18,13 @@ references:
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: '8b2f896fe1c907a424b4ff80a48053e905abc9c3cba720bdd1b3b9d252ba1eac'
+    sha256: 'c37891a5396c1df62c5d7a9a2292555280a303bee6f7d8db33726e8b751acb1f'
   - path: research/TASK_CARDS.md
-    sha256: 'd0eff8b7636653da58f83b3f3e5f21cedce3cf26052ba947213050fd8b829ef7'
+    sha256: '56826d686a68d2fff85584df79f1e7df4d217f1c19470373e6dc8fe4c260aeca'
   - path: docs/research-runs/RUN-002.md
     sha256: '4bde9bfac051737bb86ef8f8b12d86cc4889b9ffdbdc4786698f418f06475419'
   - path: models/SANITY_MODEL_SPEC.md
-    sha256: 'ef61b57e8e68c21f2c1779ff1dbd73063c8887c15daf3d59d762d7edac0aef10'
+    sha256: '60e3ea8f8e000bb1bb5979434cfefedddd0ac00f2d06dcc52a5ae89121f47ffa'
   - path: docs/initiation/HANDOFF.md
     sha256: '0f5db10c2515950f7553d52c4f1486ed203546e10e26bcae7c05bf836628ebe3'
   - path: .abqjobpilot/link.json
@@ -59,6 +59,14 @@ references:
     sha256: 'e79c1b8a1d6e3079d3d5cf11c7268a44a336240c43250e8e881ccb585c37912d'
   - path: verification/pre-dtpi/run_006/SHA256SUMS.txt
     sha256: 'b4daa565554adee38e54aabeed0ba1572f767ee8e4fa241087f1c3afe2526856'
+  - path: docs/research-runs/RUN-007.md
+    sha256: '9ec03350befaedc061ec9fcd41b68cd91da369f43b55f2b5ccfcfa0b30a9434b'
+  - path: verification/pre-dtpi/run_007/surface_audit.json
+    sha256: 'a7b493a9096b46a7a2f9896fccdd71c847adcab84c0b1b0ae61c01b1337ac594'
+  - path: verification/pre-dtpi/run_007/regression_audit.json
+    sha256: '95ee23dcf16fbc6083807073cefe3d524d4e6ede3054e582bf8809f725e8ea9d'
+  - path: verification/pre-dtpi/run_007/SHA256SUMS.txt
+    sha256: '5d790b841ffd4e9c70ee9b0b12e1e7d99bb039d1ba16c3a90371578df0a55b96'
 receipts: []
 ---
 
@@ -66,7 +74,7 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Revision 07 · Single-model archives and thermal upper edges verified
+**Martensite-stainless-steel-CAE** · Revision 08 · Substrate and wall end surfaces verified
 
 ### ❶ Research Contract
 
@@ -94,6 +102,8 @@ In [run_005](../docs/research-runs/RUN-005.md), Main added and verified a second
 
 In [run_006](../docs/research-runs/RUN-006.md), Main separated the three models into individual editable archives and verified all original set memberships and restraints. The [thermal top-edge map](../verification/pre-dtpi/run_006/top_surface_mapping.csv) gives the owner and covering cell of each of the 1,640 top surfaces. All 82 top-layer cells have no upper neighbour.
 
+In [run_007](../docs/research-runs/RUN-007.md), Main verified 82 substrate-owned upper edges and 40 outer wall end edges in the reopened thermal CAE. The [exposure mapping](../verification/pre-dtpi/run_007/exposure_mapping.csv) identifies the owner, side, nodes, coordinates and covering cell where present. The archive now contains 1,792 surfaces.
+
 ### ❹ Research Subagent
 
 | Main Agent | CAE Subagent |
@@ -117,7 +127,7 @@ The [roadmap](RESEARCH_ROADMAP.md) lists the evidence needed at each decision.
 
 ### ❻ Next Action
 
-> Await maintainer inspection of the [single-model archives and thermal surface selections](../docs/research-runs/RUN-006.md). The future top-exposure rule is recorded. All three models remain at Initial pending a separate thermal or activation decision.
+> RUN-006 has maintainer sign-off. Await inspection of the [additional thermal surface selections](../docs/research-runs/RUN-007.md) and the next heat-loss decision. The archived models remain at Initial.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

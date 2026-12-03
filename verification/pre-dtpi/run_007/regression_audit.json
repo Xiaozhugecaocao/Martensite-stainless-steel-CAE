@@ -1,0 +1,86 @@
+{
+  "boundary_conditions": {},
+  "element_type": [
+    "DC2D4"
+  ],
+  "empty_repositories": {
+    "analyticalFields": 0,
+    "constraints": 0,
+    "interactions": 0,
+    "loads": 0,
+    "predefinedFields": 0
+  },
+  "final_thermal_sha256": "cccf740a724ae8687efe2b84b85ebb6fe247fddb2bef5cec5ccc671935f5e9f9",
+  "first_execution": {
+    "created": 122,
+    "reused": 0
+  },
+  "mechanical_cae_sha256": {
+    "WAAM_2D_MECH_BC01_PRE_DTPI": "89b6357c3d588010fb03425e534d99ae96f42c63f05d7afdda655cbce80ad05a",
+    "WAAM_2D_MECH_BC02_PRE_DTPI": "62c173468fd0aa6e0726c23f0e97454f44ce8c42d2c80641a39991b10e25ae9e"
+  },
+  "mechanical_hashes_match_run006": true,
+  "model_audit_matches_run006_except_122_surfaces": true,
+  "new_side_counts": {
+    "left": {
+      "S3": 1,
+      "S4": 19
+    },
+    "right": {
+      "S2": 20
+    },
+    "top": {
+      "S2": 81,
+      "S4": 1
+    }
+  },
+  "original_base_top_edge_counts": {
+    "S_BASE_TOP_LEFT": 2,
+    "S_BASE_TOP_RIGHT": 2
+  },
+  "previous_mapping_hashes": {
+    "set_mapping.csv": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d",
+    "wall_top_mapping.csv": "3d3d64221426a2678e06133106163f2836ac00f2ae3f9ba614b9ef699371b99b"
+  },
+  "repeat_execution": {
+    "created": 0,
+    "reused": 122
+  },
+  "sections": {
+    "BASE": {
+      "elements": 344,
+      "faces": 86,
+      "material": "MAT_BASE_20Cr13",
+      "name": "SEC_BASE",
+      "table_rows": {
+        "conductivity": 26,
+        "density": 26,
+        "elastic": 71,
+        "expansion": 71,
+        "specificHeat": 17
+      },
+      "thickness_mm": 76.0,
+      "volume_mm3": 153216.0
+    },
+    "WALL": {
+      "elements": 1640,
+      "faces": 1640,
+      "material": "MAT_WALL_20Cr13",
+      "name": "SEC_WALL",
+      "table_rows": {
+        "conductivity": 26,
+        "density": 26,
+        "elastic": 71,
+        "expansion": 71,
+        "specificHeat": 17
+      },
+      "thickness_mm": 7.0,
+      "volume_mm3": 68880.0
+    }
+  },
+  "source_and_backup_sha256": "4ce81e98541c7d604ee014c8d3c8dfa3338efebb8ea38a8ddfc13671b854658f",
+  "steps": [
+    "Initial"
+  ],
+  "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02"
+}

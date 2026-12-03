@@ -196,6 +196,15 @@ for name in selected:
             for label,edge in expected['S_LAYER_%02d_TOP' % i]:
                 suffix = blocks[label].removeprefix('ACT_L').replace('_B', '-')
                 expected['Surf-drop-top-' + suffix] = {(label, edge)}
+    if archive_name == names[0] and os.environ.get('WAAM_CHECK_EXPOSED') == '1':
+        for label,edge in expected['S_INTERFACE_BASE']:
+            x = min(xy[n][0] for n in edge)
+            col = wall_x.index(x) + 1
+            expected['Surf-drop-top-00-%02d' % col] = {(label,edge)}
+        for end in ('LEFT','RIGHT'):
+            for label,edge in expected['S_WALL_'+end]:
+                suffix = blocks[label].removeprefix('ACT_L').replace('_B', '-')
+                expected['Surf-drop-%s-%s' % (end.lower(),suffix)] = {(label,edge)}
     assert set(p.surfaces.keys())==set(expected), (set(expected)-set(p.surfaces.keys()),set(p.surfaces.keys())-set(expected))
     for key,edges in expected.items():
         assert edges and surface_edges(p.surfaces[key])==edges,key

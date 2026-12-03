@@ -37,3 +37,9 @@ Completed by Main. The reopened [set audit](../verification/pre-dtpi/run_005/set
 Main owns the three new model directories, job-folder policy, CAE scripts and reviewed run evidence. Use a copy of the accepted three-model input. Require a one-model CAE per directory, exact retained mesh, all Set-drop and ACT sets and original BCs. Validate all 1,640 thermal top edges with their owner and neighbour, demonstrate native GUI selection, and keep this stage free of jobs, thermal conditions and activation steps. [Run record](../docs/research-runs/RUN-006.md).
 
 Completed by Main. Three [reopened archives](../verification/pre-dtpi/run_006/archive_audit.json) matched the accepted mesh, sets and BCs. The [surface audit](../verification/pre-dtpi/run_006/surface_audit.json) confirmed 1,558 shared interfaces and 82 top-layer edges with no upper neighbour. The run record includes three native GUI selections and the future exposure rule.
+
+## T007 · Name the exposed substrate and wall end edges
+
+Main owns [run_007](../docs/research-runs/RUN-007.md). Back up the signed thermal CAE before modification. Add 82 substrate top, 20 left and 20 right element surfaces and verify all 122 after saving and reopening. Require unchanged existing regions, mesh, materials and Initial state, an exposure mapping, an idempotence check and three actual GUI selections. The mechanical models and thermal physics are outside the editing scope.
+
+Completed by Main. Native readback found 1,792 surfaces and matched all original memberships to the backup. All 82 substrate interfaces had the correct opposite wall owner and all 40 wall ends had one owner. A repeat build created zero surfaces. The [run record](../docs/research-runs/RUN-007.md) links the mapping and three GUI selections.

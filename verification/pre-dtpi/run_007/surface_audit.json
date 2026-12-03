@@ -1,0 +1,88 @@
+{
+  "act_sets": 1640,
+  "closed_cae_sha256": "cccf740a724ae8687efe2b84b85ebb6fe247fddb2bef5cec5ccc671935f5e9f9",
+  "coordinate_tolerance_mm": 3e-06,
+  "elements": 1984,
+  "instance": "Workpiece",
+  "jobs": [],
+  "mapping_sha256": "f75e9b7459ca6e97d0d73112a84545035783eeeb942665abdb28fb59cbcfbf4d",
+  "model": "WAAM_2D_HEAT_PRE_DTPI",
+  "new_counts": {
+    "left": 20,
+    "right": 20,
+    "top": 82
+  },
+  "new_surfaces": 122,
+  "nodes": 2095,
+  "original_regions": {
+    "instance": {
+      "sets": 3315,
+      "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+      "surfaces": 1670,
+      "surfaces_sha256": "4b0016c307917b5912c3ef56bded2940b688c2178419875c757a834f883feb8c"
+    },
+    "part": {
+      "sets": 3315,
+      "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+      "surfaces": 1670,
+      "surfaces_sha256": "4b0016c307917b5912c3ef56bded2940b688c2178419875c757a834f883feb8c"
+    }
+  },
+  "original_regions_match_backup": true,
+  "part": "Plate_and_wall",
+  "samples": [
+    {
+      "cover_label": 1596,
+      "cover_side": "S2",
+      "covering_set": "Set-drop-01-09",
+      "exposure_rule": "candidate_initially_until_cover_activates",
+      "local_side": "S2",
+      "node_1": 1424,
+      "node_2": 1446,
+      "owner_label": 1576,
+      "owner_region": "E_BASE",
+      "surface": "Surf-drop-top-00-09",
+      "x1_mm": 46.0,
+      "x2_mm": 43.5,
+      "y1_mm": 8.0,
+      "y2_mm": 8.0
+    },
+    {
+      "cover_label": "",
+      "cover_side": "",
+      "covering_set": "",
+      "exposure_rule": "candidate_after_owner_activates_unless_covered",
+      "local_side": "S4",
+      "node_1": 1609,
+      "node_2": 1563,
+      "owner_label": 1757,
+      "owner_region": "Set-drop-01-01",
+      "surface": "Surf-drop-left-01-01",
+      "x1_mm": 23.5,
+      "x2_mm": 23.5,
+      "y1_mm": 10.399999618530273,
+      "y2_mm": 8.0
+    },
+    {
+      "cover_label": "",
+      "cover_side": "",
+      "covering_set": "",
+      "exposure_rule": "candidate_after_owner_activates_unless_covered",
+      "local_side": "S2",
+      "node_1": 214,
+      "node_2": 215,
+      "owner_label": 234,
+      "owner_region": "Set-drop-20-82",
+      "surface": "Surf-drop-right-20-82",
+      "x1_mm": 228.5,
+      "x2_mm": 228.5,
+      "y1_mm": 53.599998474121094,
+      "y2_mm": 56.0
+    }
+  ],
+  "set_drop_sets": 1640,
+  "steps": [
+    "Initial"
+  ],
+  "total_surfaces": 1792
+}

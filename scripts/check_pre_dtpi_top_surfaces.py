@@ -39,8 +39,10 @@ def inspect(db):
             b = nodes[(k+1) % 4]
             owners[tuple(sorted((a,b)))].append((e.label, k+1, (a,b)))
     names = {'Surf-drop-top-%02d-%02d' % (i,j) for i in range(1,21) for j in range(1,83)}
+    substrate_tops = ({'Surf-drop-top-00-%02d' % j for j in range(1,83)}
+                      if os.environ.get('WAAM_CHECK_EXPOSED') == '1' else set())
     for obj in (p, instance):
-        assert {k for k in obj.surfaces.keys() if k.lower().startswith('surf-drop-top-')} == names
+        assert {k for k in obj.surfaces.keys() if k.lower().startswith('surf-drop-top-')} == names | substrate_tops
     cells = {}
     for name in sorted(names):
         key = name.replace('Surf-drop-top-', 'Set-drop-')
@@ -83,28 +85,33 @@ def inspect(db):
     return rows, dict(histogram)
 
 
-path = Path(os.environ['WAAM_DATABASE']).resolve()
-out = Path(os.environ['WAAM_EVIDENCE'])
-out.mkdir(parents=True, exist_ok=True)
-db = openMdb(str(path))
-try:
-    rows, sides = inspect(db)
-finally:
-    db.close()
-header = ('element_set','top_surface','above_element_set','layer','spatial_index','owner_element',
-          'owner_side','oriented_node_1','oriented_node_2','x_left_mm','x_right_mm','y_top_mm',
-          'above_element','above_bottom_side')
-mapping = out/'top_surface_mapping.csv'
-with mapping.open('w', newline='', encoding='ascii') as f:
-    writer = csv.writer(f, lineterminator='\n')
-    writer.writerow(header)
-    writer.writerows(rows)
-summary = dict(model=MODEL, part='Plate_and_wall', checked_part_surfaces=len(rows),
-               checked_instance_surfaces=len(rows), unique_owner_top_edges=len(rows),
-               shared_edges_with_upper_element=1558, top_layer_without_upper_element=82,
-               actual_top_side_counts=sides, coordinate_tolerance_mm=TOL,
-               samples=[dict(zip(header,r)) for r in rows if r[0] in
-                        ('Set-drop-01-09','Set-drop-02-09','Set-drop-20-09')],
-               mapping_sha256=hashlib.sha256(mapping.read_bytes()).hexdigest(),
-               closed_cae_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-(out/'surface_audit.json').write_text(json.dumps(summary, indent=2, sort_keys=True)+'\n', encoding='ascii', newline='\n')
+def main():
+    path = Path(os.environ['WAAM_DATABASE']).resolve()
+    out = Path(os.environ['WAAM_EVIDENCE'])
+    out.mkdir(parents=True, exist_ok=True)
+    db = openMdb(str(path))
+    try:
+        rows, sides = inspect(db)
+    finally:
+        db.close()
+    header = ('element_set','top_surface','above_element_set','layer','spatial_index','owner_element',
+              'owner_side','oriented_node_1','oriented_node_2','x_left_mm','x_right_mm','y_top_mm',
+              'above_element','above_bottom_side')
+    mapping = out/'top_surface_mapping.csv'
+    with mapping.open('w', newline='', encoding='ascii') as f:
+        writer = csv.writer(f, lineterminator='\n')
+        writer.writerow(header)
+        writer.writerows(rows)
+    summary = dict(model=MODEL, part='Plate_and_wall', checked_part_surfaces=len(rows),
+                   checked_instance_surfaces=len(rows), unique_owner_top_edges=len(rows),
+                   shared_edges_with_upper_element=1558, top_layer_without_upper_element=82,
+                   actual_top_side_counts=sides, coordinate_tolerance_mm=TOL,
+                   samples=[dict(zip(header,r)) for r in rows if r[0] in
+                            ('Set-drop-01-09','Set-drop-02-09','Set-drop-20-09')],
+                   mapping_sha256=hashlib.sha256(mapping.read_bytes()).hexdigest(),
+                   closed_cae_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    (out/'surface_audit.json').write_text(json.dumps(summary, indent=2, sort_keys=True)+'\n', encoding='ascii', newline='\n')
+
+
+if __name__ == '__main__':
+    main()
