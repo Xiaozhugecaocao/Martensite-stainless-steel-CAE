@@ -31,3 +31,9 @@ Main selected 2.5 by 2.4 mm activation blocks after the maintainer's instruction
 Main will add coordinate-based Part element sets to a local copy of the verified run_004 database, preserve legacy names, and deliver a reopened audit, mapping and GUI selection evidence. Acceptance requires 1,640 singletons in each model, bijective wall coverage, no substrate members, identical left-to-right spatial indexing across all layers and models, and an idempotent second execution. Scope ends at Initial. [Run record](../docs/research-runs/RUN-005.md).
 
 Completed by Main. The reopened [set audit](../verification/pre-dtpi/run_005/set_audit.json) verified all 4,920 memberships, Part-to-instance inheritance and agreement with the original sets. Reapplying the builder created zero new sets in all three models. Three individual selections were demonstrated in the CAE model tree.
+
+## T006 · Archive and verify the thermal block-top surfaces
+
+Main owns the three new model directories, job-folder policy, CAE scripts and reviewed run evidence. Use a copy of the accepted three-model input. Require a one-model CAE per directory, exact retained mesh, all Set-drop and ACT sets and original BCs. Validate all 1,640 thermal top edges with their owner and neighbour, demonstrate native GUI selection, and keep this stage free of jobs, thermal conditions and activation steps. [Run record](../docs/research-runs/RUN-006.md).
+
+Completed by Main. Three [reopened archives](../verification/pre-dtpi/run_006/archive_audit.json) matched the accepted mesh, sets and BCs. The [surface audit](../verification/pre-dtpi/run_006/surface_audit.json) confirmed 1,558 shared interfaces and 82 top-layer edges with no upper neighbour. The run record includes three native GUI selections and the future exposure rule.

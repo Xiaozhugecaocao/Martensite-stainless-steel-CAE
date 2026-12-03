@@ -1,0 +1,67 @@
+{
+  "actual_top_side_counts": {
+    "S2": 81,
+    "S3": 118,
+    "S4": 1441
+  },
+  "checked_instance_surfaces": 1640,
+  "checked_part_surfaces": 1640,
+  "closed_cae_sha256": "4ce81e98541c7d604ee014c8d3c8dfa3338efebb8ea38a8ddfc13671b854658f",
+  "coordinate_tolerance_mm": 3e-06,
+  "mapping_sha256": "3d3d64221426a2678e06133106163f2836ac00f2ae3f9ba614b9ef699371b99b",
+  "model": "WAAM_2D_HEAT_PRE_DTPI",
+  "part": "Plate_and_wall",
+  "samples": [
+    {
+      "above_bottom_side": "S2",
+      "above_element": 1619,
+      "above_element_set": "Set-drop-02-09",
+      "element_set": "Set-drop-01-09",
+      "layer": 1,
+      "oriented_node_1": 1445,
+      "oriented_node_2": 1467,
+      "owner_element": 1596,
+      "owner_side": "S4",
+      "spatial_index": 9,
+      "top_surface": "Surf-drop-top-01-09",
+      "x_left_mm": 43.5,
+      "x_right_mm": 46.0,
+      "y_top_mm": 10.399999618530273
+    },
+    {
+      "above_bottom_side": "S2",
+      "above_element": 1642,
+      "above_element_set": "Set-drop-03-09",
+      "element_set": "Set-drop-02-09",
+      "layer": 2,
+      "oriented_node_1": 1466,
+      "oriented_node_2": 1488,
+      "owner_element": 1619,
+      "owner_side": "S4",
+      "spatial_index": 9,
+      "top_surface": "Surf-drop-top-02-09",
+      "x_left_mm": 43.5,
+      "x_right_mm": 46.0,
+      "y_top_mm": 12.800000190734863
+    },
+    {
+      "above_bottom_side": "",
+      "above_element": "",
+      "above_element_set": "",
+      "element_set": "Set-drop-20-09",
+      "layer": 20,
+      "oriented_node_1": 1763,
+      "oriented_node_2": 1775,
+      "owner_element": 1923,
+      "owner_side": "S2",
+      "spatial_index": 9,
+      "top_surface": "Surf-drop-top-20-09",
+      "x_left_mm": 43.5,
+      "x_right_mm": 46.0,
+      "y_top_mm": 56.0
+    }
+  ],
+  "shared_edges_with_upper_element": 1558,
+  "top_layer_without_upper_element": 82,
+  "unique_owner_top_edges": 1640
+}

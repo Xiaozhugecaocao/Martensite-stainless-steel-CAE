@@ -1,0 +1,351 @@
+{
+  "archives": {
+    "WAAM_2D_HEAT_PRE_DTPI": {
+      "activation_set_readback": {
+        "all_part_sets": 3315,
+        "base_elements_in_sets": 0,
+        "duplicate_assignments": 0,
+        "elements_per_layer": 82,
+        "instance": "Workpiece",
+        "instance_singletons_checked": 1640,
+        "layers": 20,
+        "legacy_singletons_matched": 1640,
+        "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+        "named_part_element_sets": 1640,
+        "part": "Plate_and_wall",
+        "steps": [
+          "Initial"
+        ],
+        "uncovered_wall_elements": 0,
+        "unique_covered_wall_elements": 1640
+      },
+      "added_top_surfaces": 1640,
+      "base_elements": 344,
+      "boundary_conditions": {},
+      "element_types": [
+        "DC2D4"
+      ],
+      "elements": 1984,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_matches_run005_except_added_top_surfaces": true,
+      "jobs": [],
+      "models_in_database": 1,
+      "nodes": 2095,
+      "original_surfaces": 30,
+      "path": "models/WAAM_2D_HEAT_PRE_DTPI/WAAM_2D_HEAT_PRE_DTPI.cae",
+      "scalar_displacement_constraints": 0,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_mapping_sha256": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d",
+      "sha256": "4ce81e98541c7d604ee014c8d3c8dfa3338efebb8ea38a8ddfc13671b854658f",
+      "shared_nodes": 83,
+      "split_matches_run005_model_audit": true,
+      "steps": [
+        "Initial"
+      ],
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "total_surfaces": 1670,
+      "wall_elements": 1640
+    },
+    "WAAM_2D_MECH_BC01_PRE_DTPI": {
+      "activation_set_readback": {
+        "all_part_sets": 3315,
+        "base_elements_in_sets": 0,
+        "duplicate_assignments": 0,
+        "elements_per_layer": 82,
+        "instance": "Workpiece",
+        "instance_singletons_checked": 1640,
+        "layers": 20,
+        "legacy_singletons_matched": 1640,
+        "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+        "named_part_element_sets": 1640,
+        "part": "Plate_and_wall",
+        "steps": [
+          "Initial"
+        ],
+        "uncovered_wall_elements": 0,
+        "unique_covered_wall_elements": 1640
+      },
+      "added_top_surfaces": 0,
+      "base_elements": 344,
+      "boundary_conditions": {
+        "Left_pin": {
+          "directions": [
+            "u1",
+            "u2"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_roller": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            3
+          ],
+          "region": "N_RIGHT_BOTTOM",
+          "xy_mm": [
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_matches_run005_except_added_top_surfaces": true,
+      "jobs": [],
+      "models_in_database": 1,
+      "nodes": 2095,
+      "original_surfaces": 30,
+      "path": "models/WAAM_2D_MECH_BC01_PRE_DTPI/WAAM_2D_MECH_BC01_PRE_DTPI.cae",
+      "scalar_displacement_constraints": 3,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_mapping_sha256": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d",
+      "sha256": "89b6357c3d588010fb03425e534d99ae96f42c63f05d7afdda655cbce80ad05a",
+      "shared_nodes": 83,
+      "split_matches_run005_model_audit": true,
+      "steps": [
+        "Initial"
+      ],
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "total_surfaces": 30,
+      "wall_elements": 1640
+    },
+    "WAAM_2D_MECH_BC02_PRE_DTPI": {
+      "activation_set_readback": {
+        "all_part_sets": 3315,
+        "base_elements_in_sets": 0,
+        "duplicate_assignments": 0,
+        "elements_per_layer": 82,
+        "instance": "Workpiece",
+        "instance_singletons_checked": 1640,
+        "layers": 20,
+        "legacy_singletons_matched": 1640,
+        "max_corner_coordinate_error_mm": 1.5258789076710855e-06,
+        "named_part_element_sets": 1640,
+        "part": "Plate_and_wall",
+        "steps": [
+          "Initial"
+        ],
+        "uncovered_wall_elements": 0,
+        "unique_covered_wall_elements": 1640
+      },
+      "added_top_surfaces": 0,
+      "base_elements": 344,
+      "boundary_conditions": {
+        "Left_horizontal_datum": {
+          "directions": [
+            "u1"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Left_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            1536,
+            1539
+          ],
+          "region": "N_SUPPORT_LEFT",
+          "xy_mm": [
+            [
+              10.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            2,
+            3
+          ],
+          "region": "N_SUPPORT_RIGHT",
+          "xy_mm": [
+            [
+              242.0,
+              0.0
+            ],
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_matches_run005_except_added_top_surfaces": true,
+      "jobs": [],
+      "models_in_database": 1,
+      "nodes": 2095,
+      "original_surfaces": 30,
+      "path": "models/WAAM_2D_MECH_BC02_PRE_DTPI/WAAM_2D_MECH_BC02_PRE_DTPI.cae",
+      "scalar_displacement_constraints": 5,
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_mapping_sha256": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d",
+      "sha256": "62c173468fd0aa6e0726c23f0e97454f44ce8c42d2c80641a39991b10e25ae9e",
+      "shared_nodes": 83,
+      "split_matches_run005_model_audit": true,
+      "steps": [
+        "Initial"
+      ],
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "total_surfaces": 30,
+      "wall_elements": 1640
+    }
+  },
+  "first_builder_execution": {
+    "created": 1640,
+    "reused": 0
+  },
+  "second_builder_execution": {
+    "created": 0,
+    "reused": 1640
+  },
+  "source_cae_sha256": "b54e01aa093abd370b93783aba187d75571d42985baade91566bfec97c5a98a5",
+  "source_set_mapping_sha256": "3993fc36dbc19acec87cf7593de2324ce3bb0673148c85facf752bbfaef9b94d"
+}

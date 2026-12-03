@@ -78,10 +78,12 @@ out.mkdir(parents=True, exist_ok=True)
 db = openMdb(str(path))
 audit = dict(database=path.name, models={}, coordinate_tolerance_mm=TOL)
 try:
-    assert set(db.models.keys()) == set(MODELS) and not db.jobs.keys()
+    archive_name = os.environ.get('WAAM_ARCHIVE_MODEL')
+    selected = (archive_name,) if archive_name else MODELS
+    assert set(selected) <= set(MODELS) and set(db.models.keys()) == set(selected) and not db.jobs.keys()
     audit['jobs'] = list(db.jobs.keys())
     reference = None
-    for name in MODELS:
+    for name in selected:
         rows, audit['models'][name] = read_model(db.models[name])
         if reference is None:
             reference = rows
@@ -93,7 +95,7 @@ with manifest.open('w', newline='', encoding='ascii') as stream:
     writer = csv.writer(stream, lineterminator='\n')
     writer.writerow(('set_name','layer','spatial_index','element_label','center_x_mm','center_y_mm'))
     writer.writerows(reference)
-audit.update(mapping_identical_across_models=True, mapping_rows=len(reference),
+audit.update(mapping_identical_across_models=True if len(selected) > 1 else None, mapping_rows=len(reference),
              database_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
              mapping_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
 (out/'set_audit.json').write_text(json.dumps(audit, indent=2, sort_keys=True)+'\n', encoding='ascii', newline='\n')

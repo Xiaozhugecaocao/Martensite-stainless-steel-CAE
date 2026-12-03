@@ -12,7 +12,7 @@ The purpose of this stage is to inspect a two-dimensional, spatially local depos
 | Activation block | 2.5 by 2.4 mm, exactly one four-node quadrilateral per block. 82 blocks per layer, 1,640 total. |
 | Activation element sets | Each model's Part has `Set-drop-LL-BB` and a legacy name for each wall cell (for example, `Set-drop-02-01` and `ACT_L02_B01`). Layers ascend from the substrate. In every layer the spatial index increases from left to right. The [run_005 mapping](../verification/pre-dtpi/run_005/set_mapping.csv) gives actual labels and centres. |
 | Base mesh | 86 columns by 4 rows, 344 always-present elements. |
-| Complete model | The reopened CAE contains 1,984 elements, 2,095 unique nodes and 83 shared base/wall nodes in each of its three models. |
+| Complete model | Each of the three single-model CAEs contains 1,984 elements, 2,095 unique nodes and 83 shared base/wall nodes. |
 | Connectivity | One continuous native planar part. Shared nodes at all adjoining blocks and the base/wall interface. |
 | Thermal model | DC2D4; no temperatures, heat flux, convection or radiation assigned at this stage. |
 | Mechanical models | CPS4. BC-01: left lower corner U1/U2, right lower corner U2. BC-02: U2 on both 10 mm bottom end strips, plus U1 at the left lower corner. Middle bottom remains free. |
@@ -23,6 +23,10 @@ The purpose of this stage is to inspect a two-dimensional, spatially local depos
 The earlier 10.25 mm grid remains a paused historical local model. The old 400-block/500-element cap does not apply to this revision: locality requires more blocks. The implementation ceiling is 2,000 elements per model, with no silent refinement. The 5 mm alternative is not selected for this build. Main chose 2.5 mm after the maintainer's instruction to proceed following [run_002](../docs/research-runs/RUN-002.md); this is not a claim that the maintainer explicitly prescribed that number.
 
 ## Evidence and pending decisions
+
+The three editable models are archived separately according to [AGENTS.md](../AGENTS.md). In [run_006](../docs/research-runs/RUN-006.md), the thermal Part acquired one owner-specific `Surf-drop-top-LL-BB` for each `Set-drop-LL-BB`. The [surface map](../verification/pre-dtpi/run_006/top_surface_mapping.csv) identifies its upper neighbour across the shared edge. Layer 20 has no upper neighbour.
+
+A future exposure rule can enable environmental exchange on an active owner's top while the upper neighbour is absent or inactive. For example, after 01-09 activates its top is a candidate. When 02-09 activates, retire environmental exchange on 01-09's top, preserve conduction across their shared nodes, and use 02-09's top as a candidate until 03-09 activates. This stage stores surface definitions and adjacency only. Thermal boundary values and activation history await the maintainer's decision.
 
 The [independent design check](../verification/pre-dtpi/v4/design-check.json) was used as the analytical reference. In [run_004](../docs/research-runs/RUN-004.md), Abaqus/CAE 2024 rebuilt the three models. The [database audit](../verification/pre-dtpi/run_004/model_audit.json) records the mesh, interface, sections, material table counts, Initial steps and restraints. The run log links the actual GUI views and the spatial activation manifest.
 

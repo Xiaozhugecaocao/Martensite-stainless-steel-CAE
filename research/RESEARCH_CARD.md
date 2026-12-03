@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 project_name: Martensite-stainless-steel-CAE
-revision: 6
+revision: 7
 phase: REVIEW
 main_writer: Martensite-stainless-steel-CAE Main
 model:
@@ -10,7 +10,7 @@ model:
   qualification: UNVERIFIED
 references:
   - path: AGENTS.md
-    sha256: 'e556d855fd5893735b0b59bf7315939c7cf931e55e5005bafdcd0c1978662626'
+    sha256: '948e4026dd2ed0d1af7c0fe550d8dafa2cba7e063de2351a31fc8b53094ee8f5'
   - path: README.md
     sha256: '331da4c662c97ae2e16932658c7d64430f90316e16c7d0ba2fefa20483077b9a'
   - path: research/RESEARCH_CONTRACT.md
@@ -18,13 +18,13 @@ references:
   - path: research/RESEARCH_ROADMAP.md
     sha256: '78aedfcffd24e3e97df1dc6ed4fdb9aaa5f50013e109fae74ddc5a69a85210dd'
   - path: research/DECISION_LOG.md
-    sha256: 'fd728989f8df8cc7838b5039dc16f464bc1434b036a08aa9dda144f23bd856ea'
+    sha256: '8b2f896fe1c907a424b4ff80a48053e905abc9c3cba720bdd1b3b9d252ba1eac'
   - path: research/TASK_CARDS.md
-    sha256: '638f6c7983d83c8bd28e7d2086c4419f3d19c1cb256ba2e9f915eee243d5bf53'
+    sha256: 'd0eff8b7636653da58f83b3f3e5f21cedce3cf26052ba947213050fd8b829ef7'
   - path: docs/research-runs/RUN-002.md
     sha256: '4bde9bfac051737bb86ef8f8b12d86cc4889b9ffdbdc4786698f418f06475419'
   - path: models/SANITY_MODEL_SPEC.md
-    sha256: '69baa1a82c93bf18732a553233581cc1e2e5de0fe300e33264fdca80ed2d711f'
+    sha256: 'ef61b57e8e68c21f2c1779ff1dbd73063c8887c15daf3d59d762d7edac0aef10'
   - path: docs/initiation/HANDOFF.md
     sha256: '0f5db10c2515950f7553d52c4f1486ed203546e10e26bcae7c05bf836628ebe3'
   - path: .abqjobpilot/link.json
@@ -51,6 +51,14 @@ references:
     sha256: '7e0e741dfe90459bf28dece24a8993f9135a4e15220d30c1eca138efcbb4e938'
   - path: verification/pre-dtpi/run_005/SHA256SUMS.txt
     sha256: '09ae04e5adaacc84ae89f1d572448783292fcafd6ebc839bc08c1fd17b4409d1'
+  - path: docs/research-runs/RUN-006.md
+    sha256: '3b25434c4c582c5e06b0549bfd9328dea0ed951e56734da0d45bcbfe48ab8d28'
+  - path: verification/pre-dtpi/run_006/archive_audit.json
+    sha256: 'cbef7d58983f4b070498639c4c9d4417642521b8db8e38c85c95f1ae3d9af715'
+  - path: verification/pre-dtpi/run_006/surface_audit.json
+    sha256: 'e79c1b8a1d6e3079d3d5cf11c7268a44a336240c43250e8e881ccb585c37912d'
+  - path: verification/pre-dtpi/run_006/SHA256SUMS.txt
+    sha256: 'b4daa565554adee38e54aabeed0ba1572f767ee8e4fa241087f1c3afe2526856'
 receipts: []
 ---
 
@@ -58,7 +66,7 @@ receipts: []
 
 ## ⚛️ CAE Agent · Research Workspace
 
-**Martensite-stainless-steel-CAE** · Revision 06 · Spatial activation sets verified
+**Martensite-stainless-steel-CAE** · Revision 07 · Single-model archives and thermal upper edges verified
 
 ### ❶ Research Contract
 
@@ -84,6 +92,8 @@ The Phase 01A model from run_001 is preserved locally. The [run_002 audit](../do
 
 In [run_005](../docs/research-runs/RUN-005.md), Main added and verified a second set name for each activation element at the Part level in all three models. The [1,640-row mapping](../verification/pre-dtpi/run_005/set_mapping.csv) gives the label and actual centre for every spatial position and applies to both pass directions.
 
+In [run_006](../docs/research-runs/RUN-006.md), Main separated the three models into individual editable archives and verified all original set memberships and restraints. The [thermal top-edge map](../verification/pre-dtpi/run_006/top_surface_mapping.csv) gives the owner and covering cell of each of the 1,640 top surfaces. All 82 top-layer cells have no upper neighbour.
+
 ### ❹ Research Subagent
 
 | Main Agent | CAE Subagent |
@@ -107,7 +117,7 @@ The [roadmap](RESEARCH_ROADMAP.md) lists the evidence needed at each decision.
 
 ### ❻ Next Action
 
-> The maintainer can inspect the [named activation sets](../docs/research-runs/RUN-005.md) and the [v4 mesh and supports](../docs/research-runs/RUN-004.md). The models remain at Initial pending a separate decision on activation and thermal conditions.
+> Await maintainer inspection of the [single-model archives and thermal surface selections](../docs/research-runs/RUN-006.md). The future top-exposure rule is recorded. All three models remain at Initial pending a separate thermal or activation decision.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

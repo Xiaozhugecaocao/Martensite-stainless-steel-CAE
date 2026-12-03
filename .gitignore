@@ -53,6 +53,7 @@
 *.gz
 
 # Abaqus databases, restart files, scratch files and job output.
+/models/*/[iI][nN][pP]/
 *.[oO][dD][bB]*
 *.[cC][aA][eE]
 *.[cC][aA][eE].*

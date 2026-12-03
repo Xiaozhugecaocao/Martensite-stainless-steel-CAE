@@ -22,7 +22,9 @@ ref = os.environ['WAAM_MATERIAL']
 tables = {} if ref == 'EMPTY' else json.loads(Path(ref).read_text())
 db = openMdb(str(path))
 names = ['WAAM_2D_HEAT_PRE_DTPI','WAAM_2D_MECH_BC01_PRE_DTPI','WAAM_2D_MECH_BC02_PRE_DTPI']
-assert sorted(db.models.keys()) == names and not db.jobs.keys()
+archive_name = os.environ.get('WAAM_ARCHIVE_MODEL')
+selected = [archive_name] if archive_name else names
+assert set(selected) <= set(names) and sorted(db.models.keys()) == selected and not db.jobs.keys()
 audit = dict(database_filename=path.name, database_version=db.version,
              models={}, jobs=list(db.jobs.keys()), coordinate_tolerance_mm=0.000003)
 wall_x = [23.5+2.5*j for j in range(83)]
@@ -61,7 +63,8 @@ def write_csv(name, header, rows):
         writer.writerows(rows)
 
 fingerprints = []
-for index,name in enumerate(names):
+for name in selected:
+    index = names.index(name)
     m = db.models[name]
     assert len(m.parts) == len(m.rootAssembly.instances) == 1
     p = list(m.parts.values())[0]
@@ -188,6 +191,11 @@ for index,name in enumerate(names):
                     names_here.append('S_LAYER_%02d_TOP'%wall_y.index(y))
             for key in names_here:
                 expected[key].add((label,edge))
+    if archive_name == names[0] and os.environ.get('WAAM_CHECK_DROP_TOP') == '1':
+        for i in range(1,21):
+            for label,edge in expected['S_LAYER_%02d_TOP' % i]:
+                suffix = blocks[label].removeprefix('ACT_L').replace('_B', '-')
+                expected['Surf-drop-top-' + suffix] = {(label, edge)}
     assert set(p.surfaces.keys())==set(expected), (set(expected)-set(p.surfaces.keys()),set(p.surfaces.keys())-set(expected))
     for key,edges in expected.items():
         assert edges and surface_edges(p.surfaces[key])==edges,key
