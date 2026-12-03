@@ -9,6 +9,7 @@ import json
 import math
 from builtins import sum
 import os
+import sys
 from collections import defaultdict
 from pathlib import Path
 from abaqus import openMdb
@@ -205,6 +206,17 @@ for name in selected:
             for label,edge in expected['S_WALL_'+end]:
                 suffix = blocks[label].removeprefix('ACT_L').replace('_B', '-')
                 expected['Surf-drop-%s-%s' % (end.lower(),suffix)] = {(label,edge)}
+    engineering = os.environ.get('WAAM_ENGINEERING') == '1'
+    new_names = set()
+    if engineering:
+        sys.path.insert(0, os.environ['WAAM_SCRIPTS'])
+        from audit_pre_dtpi_engineering import inspect_base, inspect_engineering
+        if index == 0 and os.environ.get('WAAM_CHECK_BASE') == '1':
+            rows,boundary = inspect_base(p,expected,owners,base,coords)
+            new_names = {row[0] for row in rows}
+            write_csv('substrate_surface_mapping.csv',
+                      ['surface','family','spatial_index','aggregate','element_label','local_side',
+                       'node_1','x1_mm','y1_mm','node_2','x2_mm','y2_mm','length_mm','mesh_owners'],rows)
     assert set(p.surfaces.keys())==set(expected), (set(expected)-set(p.surfaces.keys()),set(p.surfaces.keys())-set(expected))
     for key,edges in expected.items():
         assert edges and surface_edges(p.surfaces[key])==edges,key
@@ -274,6 +286,11 @@ for name in selected:
                 row.extend([el, 'S%d'%(j+1),blocks.get(el,'BASE')])
             edges.append(row+['']*(8-len(row)))
         write_csv('edge_adjacency.csv',['node_1','node_2','owner_a','side_a','region_a','owner_b','side_b','region_b'],edges)
+    if engineering:
+        report = inspect_engineering(m,p,inst,tables,new_names,1792 if index==0 else 30)
+        if new_names:
+            report['substrate_boundary']=boundary
+        audit['models'][name]['engineering'] = report
 assert len(set(fingerprints))==1
 db.close()
 audit['database_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()

@@ -1,6 +1,9 @@
 """Open the local CAE in the GUI with the BC-02 Initial assembly on display.
 Start from the CAE directory: abaqus cae script=<absolute path to this script>.
 If WAAM_FIGURES names an existing directory, also export the native review viewports.
+For the single heat archive open its review copy in CAE first, then run this
+script with WAAM_FIGURES set. Use the Load module at Initial for single-model
+mechanical GUI captures.
 """
 import os
 from pathlib import Path
@@ -10,6 +13,10 @@ import displayGroupMdbToolset as dgm
 from driverUtils import executeOnCaeStartup
 executeOnCaeStartup()
 path = Path.cwd() / 'WAAM_2D_PRE_DTPI_V4.cae'
+current = Path(mdb.pathName).resolve() if mdb.pathName else None
+heat_archive = current is not None and current.name == 'WAAM_2D_HEAT_PRE_DTPI.cae'
+if heat_archive:
+    path = current
 db = mdb if mdb.pathName and Path(mdb.pathName).resolve()==path.resolve() else openMdb(str(path))
 vp = session.viewports[session.currentViewportName]
 vp.maximize()
@@ -17,8 +24,6 @@ vp.viewportAnnotationOptions.setValues(triad=OFF, title=OFF, state=OFF, compass=
 session.graphicsOptions.setValues(backgroundStyle=SOLID, backgroundColor='#FAFAF7')
 session.printOptions.setValues(rendition=COLOR, vpDecorations=OFF, vpBackground=ON)
 session.pngOptions.setValues(imageSize=(1920,740))
-bc02=db.models['WAAM_2D_MECH_BC02_PRE_DTPI']
-bc01=db.models['WAAM_2D_MECH_BC01_PRE_DTPI']
 folder=os.environ.get('WAAM_FIGURES')
 
 def show(model, mesh_on, bcs_on):
@@ -32,8 +37,24 @@ def show(model, mesh_on, bcs_on):
 def export(name):
     session.printToFile(fileName=str(Path(folder)/name),format=PNG,canvasObjects=(vp,))
 
-show(bc02,ON,ON)
-if folder:
+if heat_archive:
+    from abaqus import highlight
+    model=db.models[path.stem]
+    show(model,ON,OFF)
+    if folder:
+        export('Heat-mesh')
+    instance=model.rootAssembly.instances['Workpiece']
+    for key in sorted(instance.surfaces.keys()):
+        if key.startswith('Surf-base-'):
+            highlight(instance.surfaces[key])
+    if folder:
+        vp.forceRefresh()
+        export('Heat-substrate-exterior')
+else:
+    bc02=db.models['WAAM_2D_MECH_BC02_PRE_DTPI']
+    bc01=db.models['WAAM_2D_MECH_BC01_PRE_DTPI']
+    show(bc02,ON,ON)
+if folder and not heat_archive:
     show(bc02,OFF,OFF)
     export('01_geometry')
     show(bc02,ON,OFF)

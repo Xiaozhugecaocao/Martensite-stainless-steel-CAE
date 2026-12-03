@@ -83,6 +83,30 @@ def additional_edges(p):
     return expected
 
 
+def substrate_exterior(p):
+    # The aggregate surfaces give the owner. Locate its side again from the
+    # actual endpoints, then number the edges in increasing global X or Y.
+    expected = {}
+    base = {el.label for el in p.sets['E_BASE'].elements}
+    families = [('bottom',1,0.,86), ('left',0,0.,4), ('right',0,252.,4),
+                ('top-left',1,8.,2), ('top-right',1,8.,2)]
+    for family,axis,position,count in families:
+        aggregate = p.surfaces['S_BASE_'+family.upper().replace('-','_')]
+        segments = []
+        for el in aggregate.elements:
+            coords = [node.coordinates[1-axis] for node in el.getNodes()]
+            low, high = min(coords), max(coords)
+            side = match_edge(el,axis,position,low,high)
+            if el.label not in base or side is None:
+                raise ValueError('Invalid substrate exterior owner in ' + family)
+            segments.append((low,high,el.label,side))
+        if len(segments) != count or len({row[0] for row in segments}) != count:
+            raise ValueError('Ambiguous substrate segments in ' + family)
+        for index,(_,_,label,side) in enumerate(sorted(segments),1):
+            expected['Surf-base-%s-%02d' % (family,index)] = (label,side)
+    return expected
+
+
 def add_surfaces(p, expected):
     available = {k.lower(): k for k in p.surfaces.keys()}
     known = {key for key in expected if key.lower() in available}
@@ -108,7 +132,12 @@ try:
     model = db.models[HEAT]
     p = model.parts['Plate_and_wall']
     family = os.environ.get('WAAM_SURFACE_FAMILY', 'wall_top')
-    expected = {'wall_top': wall_tops, 'additional': additional_edges}[family](p)
+    expected = {'wall_top': wall_tops, 'additional': additional_edges,
+                'substrate_exterior': substrate_exterior}[family](p)
+    if family == 'substrate_exterior':
+        reserved_base = {k for k in p.surfaces.keys() if k.lower().startswith('surf-base-')}
+        if reserved_base - expected.keys():
+            raise ValueError('Unexpected substrate surface names')
     allowed = {PREFIX + '%02d-%02d' % (i,j) for i in range(21) for j in range(1,83)}
     allowed.update('Surf-drop-%s-%02d-%02d' % (end,i,j) for i in range(1,21)
                    for end,j in [('left',1),('right',82)])

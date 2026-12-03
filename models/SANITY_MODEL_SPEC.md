@@ -24,6 +24,8 @@ The earlier 10.25 mm grid remains a paused historical local model. The old 400-b
 
 ## Evidence and pending decisions
 
+[RUN-008](../docs/research-runs/RUN-008.md) completed static engineering inspection of all three single-model CAEs. The thermal Part now has one named surface per bottom, end and shoulder edge of the substrate, numbering 98 in total. They cover 315 mm of exterior. The 82 substrate-side surfaces under the wall cover the other 205 mm of its perimeter. The [readiness report](../verification/pre-dtpi/run_008/ENGINEERING_READINESS.md) links the material, section, assembly, restraint and region audits. All models stop at Initial for maintainer review.
+
 The three editable models are archived separately according to [AGENTS.md](../AGENTS.md). In [run_006](../docs/research-runs/RUN-006.md), the thermal Part acquired one owner-specific `Surf-drop-top-LL-BB` for each `Set-drop-LL-BB`. The [surface map](../verification/pre-dtpi/run_006/top_surface_mapping.csv) identifies its upper neighbour across the shared edge. Layer 20 has no upper neighbour.
 
 The [RUN-007 mapping](../verification/pre-dtpi/run_007/exposure_mapping.csv) adds 82 substrate-owned top segments under the wall and one left and one right end for each of the 20 wall layers. Layer 00 is a surface index on the existing substrate. Its top is initially a candidate for environmental exchange until the same-column first-layer cell activates. Each named end becomes a candidate when its owner activates, subject to future contact or coverage. The original exposed substrate top outside the wall projection remains represented by `S_BASE_TOP_LEFT` and `S_BASE_TOP_RIGHT`.

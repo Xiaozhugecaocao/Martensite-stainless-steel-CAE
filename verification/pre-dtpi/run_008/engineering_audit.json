@@ -1,0 +1,835 @@
+{
+  "materials_reference_sha256": "0ae47981dc5a030906554594860514a66b5bb8657b5b4fe90eb6da7533a3700a",
+  "models": {
+    "WAAM_2D_HEAT_PRE_DTPI": {
+      "act_sets": 1640,
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "baseline_model_definition_match": true,
+      "boundary_conditions": {},
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "database": "models/WAAM_2D_HEAT_PRE_DTPI/WAAM_2D_HEAT_PRE_DTPI.cae",
+      "dependent": true,
+      "element_types": [
+        "DC2D4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": 82,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_surface_count": 1890,
+      "inherited_regions_match": true,
+      "instance": "Workpiece",
+      "instance_count": 1,
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "jobs": [],
+      "layers": 20,
+      "materials": {
+        "MAT_BASE_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        },
+        "MAT_WALL_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        }
+      },
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "model_count": 1,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "original_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 1792,
+        "surfaces_sha256": "88021cd964e9629b6de6a52e0321570178d92831705bdb34014fce7252f79d51"
+      },
+      "original_surface_count": 1792,
+      "part": "Plate_and_wall",
+      "part_and_instance_coordinates_identical": true,
+      "part_and_instance_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 1890,
+        "surfaces_sha256": "49023df66926c6871b8e82900c3778b67197cf787e66651375bac45619092a2c"
+      },
+      "part_sets": 3315,
+      "perimeter_mm": 616.0,
+      "root_assembly_sets": 0,
+      "root_assembly_surfaces": 0,
+      "scalar_displacement_constraints": 0,
+      "section_classes": {
+        "SEC_BASE": "HomogeneousSolidSection",
+        "SEC_WALL": "HomogeneousSolidSection"
+      },
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_drop_sets": 1640,
+      "sha256_after": "5246bd660b9e2bb6bd9b69fc6e16e043f2910e81d2b02558b2c63b46c85460b9",
+      "sha256_before": "cccf740a724ae8687efe2b84b85ebb6fe247fddb2bef5cec5ccc671935f5e9f9",
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "substrate_boundary": {
+        "exposed_edges": 98,
+        "exposed_length_mm": 315.0,
+        "new_side_counts": {
+          "S2": 5,
+          "S3": 8,
+          "S4": 85
+        },
+        "shared_footprint_edges": 82,
+        "shared_length_mm": 205.0,
+        "substrate_perimeter_edges": 180,
+        "substrate_perimeter_mm": 520.0
+      },
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    },
+    "WAAM_2D_MECH_BC01_PRE_DTPI": {
+      "act_sets": 1640,
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "baseline_model_definition_match": true,
+      "boundary_conditions": {
+        "Left_pin": {
+          "directions": [
+            "u1",
+            "u2"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_roller": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            3
+          ],
+          "region": "N_RIGHT_BOTTOM",
+          "xy_mm": [
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "database": "models/WAAM_2D_MECH_BC01_PRE_DTPI/WAAM_2D_MECH_BC01_PRE_DTPI.cae",
+      "dependent": true,
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": 82,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_surface_count": 30,
+      "inherited_regions_match": true,
+      "instance": "Workpiece",
+      "instance_count": 1,
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "jobs": [],
+      "layers": 20,
+      "materials": {
+        "MAT_BASE_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        },
+        "MAT_WALL_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        }
+      },
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "model_count": 1,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "original_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 30,
+        "surfaces_sha256": "33ce77730a084785de55f5709aa22f4982ae4850041bf83ff80374a733d14be0"
+      },
+      "original_surface_count": 30,
+      "part": "Plate_and_wall",
+      "part_and_instance_coordinates_identical": true,
+      "part_and_instance_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 30,
+        "surfaces_sha256": "33ce77730a084785de55f5709aa22f4982ae4850041bf83ff80374a733d14be0"
+      },
+      "part_sets": 3315,
+      "perimeter_mm": 616.0,
+      "root_assembly_sets": 0,
+      "root_assembly_surfaces": 0,
+      "scalar_displacement_constraints": 3,
+      "section_classes": {
+        "SEC_BASE": "HomogeneousSolidSection",
+        "SEC_WALL": "HomogeneousSolidSection"
+      },
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_drop_sets": 1640,
+      "sha256_after": "4f96876b5eeac03adf6df32bbd8f0d231620182ed71b123fd875e5231214ab9f",
+      "sha256_before": "89b6357c3d588010fb03425e534d99ae96f42c63f05d7afdda655cbce80ad05a",
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    },
+    "WAAM_2D_MECH_BC02_PRE_DTPI": {
+      "act_sets": 1640,
+      "activation_sets": 1640,
+      "area_mm2": {
+        "BASE": 2016.0,
+        "WALL": 9840.0
+      },
+      "base_elements": 344,
+      "base_nodes": 435,
+      "baseline_model_definition_match": true,
+      "boundary_conditions": {
+        "Left_horizontal_datum": {
+          "directions": [
+            "u1"
+          ],
+          "node_labels": [
+            1539
+          ],
+          "region": "N_LEFT_BOTTOM",
+          "xy_mm": [
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Left_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            1536,
+            1539
+          ],
+          "region": "N_SUPPORT_LEFT",
+          "xy_mm": [
+            [
+              10.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "Right_strip_vertical": {
+          "directions": [
+            "u2"
+          ],
+          "node_labels": [
+            2,
+            3
+          ],
+          "region": "N_SUPPORT_RIGHT",
+          "xy_mm": [
+            [
+              242.0,
+              0.0
+            ],
+            [
+              252.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "boundary_edges": 220,
+      "connected_components": 1,
+      "database": "models/WAAM_2D_MECH_BC02_PRE_DTPI/WAAM_2D_MECH_BC02_PRE_DTPI.cae",
+      "dependent": true,
+      "element_types": [
+        "CPS4"
+      ],
+      "elements": 1984,
+      "elements_per_layer": 82,
+      "empty_repositories": {
+        "analyticalFields": 0,
+        "constraints": 0,
+        "interactions": 0,
+        "loads": 0,
+        "predefinedFields": 0
+      },
+      "final_surface_count": 30,
+      "inherited_regions_match": true,
+      "instance": "Workpiece",
+      "instance_count": 1,
+      "interface_edges": 82,
+      "interface_length_mm": 205.0,
+      "jobs": [],
+      "layers": 20,
+      "materials": {
+        "MAT_BASE_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        },
+        "MAT_WALL_20Cr13": {
+          "absent_behaviors": {
+            "depvar": true,
+            "heatGeneration": true,
+            "latentHeat": true,
+            "plastic": true,
+            "userMaterial": true
+          },
+          "expansion_reference_degC": 25.0,
+          "properties": {
+            "conductivity": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "density": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 26,
+              "temperature_dependent": true
+            },
+            "elastic": {
+              "columns": 3,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "expansion": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 71,
+              "temperature_dependent": true
+            },
+            "specificHeat": {
+              "columns": 2,
+              "exact_table_match": true,
+              "interval_degC": [
+                20.0,
+                1600.0
+              ],
+              "rows": 17,
+              "temperature_dependent": true
+            }
+          }
+        }
+      },
+      "max_aspect": {
+        "BASE": 6.75,
+        "WALL": 1.0416666666666672
+      },
+      "max_coordinate_error_mm": 1.5258789076710855e-06,
+      "minimum_corner_jacobian_mm2": 1.25,
+      "model_count": 1,
+      "native_faces": 1726,
+      "nodes": 2095,
+      "original_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 30,
+        "surfaces_sha256": "33ce77730a084785de55f5709aa22f4982ae4850041bf83ff80374a733d14be0"
+      },
+      "original_surface_count": 30,
+      "part": "Plate_and_wall",
+      "part_and_instance_coordinates_identical": true,
+      "part_and_instance_regions": {
+        "sets": 3315,
+        "sets_sha256": "ad5dfb6166cbd972f5a4f1637da103182e0edef72f8680596c77fc2d06551f2d",
+        "surfaces": 30,
+        "surfaces_sha256": "33ce77730a084785de55f5709aa22f4982ae4850041bf83ff80374a733d14be0"
+      },
+      "part_sets": 3315,
+      "perimeter_mm": 616.0,
+      "root_assembly_sets": 0,
+      "root_assembly_surfaces": 0,
+      "scalar_displacement_constraints": 5,
+      "section_classes": {
+        "SEC_BASE": "HomogeneousSolidSection",
+        "SEC_WALL": "HomogeneousSolidSection"
+      },
+      "sections": {
+        "BASE": {
+          "elements": 344,
+          "faces": 86,
+          "material": "MAT_BASE_20Cr13",
+          "name": "SEC_BASE",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 76.0,
+          "volume_mm3": 153216.0
+        },
+        "WALL": {
+          "elements": 1640,
+          "faces": 1640,
+          "material": "MAT_WALL_20Cr13",
+          "name": "SEC_WALL",
+          "table_rows": {
+            "conductivity": 26,
+            "density": 26,
+            "elastic": 71,
+            "expansion": 71,
+            "specificHeat": 17
+          },
+          "thickness_mm": 7.0,
+          "volume_mm3": 68880.0
+        }
+      },
+      "set_drop_sets": 1640,
+      "sha256_after": "000e017fad8b1b381131426bdbb528672cba209fff626a783f2c7a7d6a17aa3d",
+      "sha256_before": "62c173468fd0aa6e0726c23f0e97454f44ce8c42d2c80641a39991b10e25ae9e",
+      "shared_nodes": 83,
+      "steps": [
+        "Initial"
+      ],
+      "topology_sha256": "0758ccae31c00462eb17b6a7151b49ce8c30ec42860736af12b0453a666eab02",
+      "wall_elements": 1640,
+      "wall_nodes": 1743
+    }
+  },
+  "source_commit": "69596b9836e9b3e8ff906d66e580da9abb3f36cc",
+  "substrate_surface_counts": {
+    "bottom": 86,
+    "left": 4,
+    "right": 4,
+    "top-left": 2,
+    "top-right": 2
+  },
+  "surface_builder": {
+    "first_new": 98,
+    "repeat_new": 0,
+    "repeat_reused": {
+      "additional": 122,
+      "substrate_exterior": 98,
+      "wall_top": 1640
+    }
+  },
+  "surface_mapping_sha256": "789babad5f0e3fc55c9755a4783bff91fc91024c7f856264c184ea50ebeacaaa"
+}

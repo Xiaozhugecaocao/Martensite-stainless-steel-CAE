@@ -32,7 +32,7 @@ def surface_name(end, layer, col):
     return 'Surf-drop-%s-%02d-%02d' % (end, layer, col)
 
 
-def original_regions(obj, additions):
+def original_regions(obj, additions, original_count=1670):
     surfaces = {}
     for name, region in obj.surfaces.items():
         if name in additions:
@@ -44,7 +44,7 @@ def original_regions(obj, additions):
         sets[name] = [sorted(getattr(member, attr) for member in getattr(region, group))
                       for group,attr in [('elements','label'),('nodes','label'),('faces','index'),
                                          ('edges','index'),('vertices','index'),('cells','index')]]
-    assert len(surfaces) == 1670 and len(sets) == 3315
+    assert len(surfaces) == original_count and len(sets) == 3315
     return dict(surfaces=len(surfaces), surfaces_sha256=digest(surfaces),
                 sets=len(sets), sets_sha256=digest(sets))
 

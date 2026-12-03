@@ -43,3 +43,9 @@ Completed by Main. Three [reopened archives](../verification/pre-dtpi/run_006/ar
 Main owns [run_007](../docs/research-runs/RUN-007.md). Back up the signed thermal CAE before modification. Add 82 substrate top, 20 left and 20 right element surfaces and verify all 122 after saving and reopening. Require unchanged existing regions, mesh, materials and Initial state, an exposure mapping, an idempotence check and three actual GUI selections. The mechanical models and thermal physics are outside the editing scope.
 
 Completed by Main. Native readback found 1,792 surfaces and matched all original memberships to the backup. All 82 substrate interfaces had the correct opposite wall owner and all 40 wall ends had one owner. A repeat build created zero surfaces. The [run record](../docs/research-runs/RUN-007.md) links the mapping and three GUI selections.
+
+## T008 · Complete static engineering definitions
+
+Main owns [run_008](../docs/research-runs/RUN-008.md). Add only the substrate's 98 remaining exterior segment names in the thermal model. Back up, save, close and reopen all three native databases. Audit edge ownership, existing regions, mesh, material data and units, section assignments, dependent assembly, supports and Initial-only state against the accepted baseline. Deliver native GUI views, reports, a machine-readable audit and the outstanding material physics list. Solver execution and thermal or activation conditions are outside this task.
+
+Completed by Main. The [engineering readiness report](../verification/pre-dtpi/run_008/ENGINEERING_READINESS.md) records 98 singly owned exterior segments, six material objects matched to the signed reference, exact region inheritance and both support patterns. The three reopened archives await human review.
